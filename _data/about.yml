@@ -13,7 +13,7 @@ interests:
     alt: 昏暗房间里一台显像管电视在跑像素游戏，地上放着手柄，电视周围满墙陈列着蘑菇、太空侵略者、三角力量、传送门、鱿鱼、精灵球、同伴方块、掌机和游戏手办等彩蛋
     desc:
       - 喜欢独立游戏、射击游戏，尤其喜欢打破第四面墙的 meta game
-    list_title: 分享我喜欢的游戏
+    list_title: 念念不忘的
     list:
       - 守望先锋 Overwatch
       - 泰坦陨落 Titanfall
@@ -34,7 +34,7 @@ interests:
       - 极乐迪斯科 Disco Elysium
       - 赛博朋克 2077
       - 史丹利寓言 The Stanley Parable
-      - 动物井 Animal Wall
+      - 动物井 Animal Well
       - 女巫 Noita
 
   - key: birding
@@ -44,7 +44,7 @@ interests:
     en: Birding
     alt: 从双筒望远镜里望见枝头的一只喜鹊，远处是树林
     desc:
-      - 爱深入郊野，观察自然生灵。我用 Nikon P950 记录，你可以在这里看到我的摄影：<a href="https://www.xiaohongshu.com/user/profile/6143edac000000000202705f">小红书</a>
+      - 听说观鸟对颈椎好于是起早贪黑跑郊野，偶尔用 Nikon P950 拍点飞禽走兽，发在<a href="https://www.xiaohongshu.com/user/profile/6143edac000000000202705f">小红书</a>
 
   - key: writing
     order: 3
@@ -53,7 +53,7 @@ interests:
     en: Writing
     alt: 摊开的笔记本写满了字，旁边一支钢笔和一杯咖啡
     desc:
-      - 技术文章、散文、小说、诗
+      - 写技术文章、小说和诗
     works_title: 出版作品
     works:
       - title: 《黑客与安全技术指南》
@@ -71,7 +71,7 @@ interests:
     en: Reading
     alt: 两层书架摆满了书，一只小鸟摆件，书边靠着一台电子阅读器
     desc:
-      - 我读文学、社科、哲学、计算机、鸟类、植物。喜欢实体书，也使用电子阅读器
+      - 读文学、社科、哲学、计算机、鸟类、植物。买实体书放家里供着，大部分时候在用电子阅读器。
 
   - key: gardening
     order: 5
@@ -80,7 +80,7 @@ interests:
     en: Gardening
     alt: 窗台上一盆绿植，墙上挂着一片压制的银杏叶标本
     desc:
-      - 喜欢植物，种些花花草草；会收集落叶落花制作标本
+      - 喜欢植物，伺候花花草草
 
   - key: fitness
     order: 6
@@ -89,7 +89,7 @@ interests:
     en: Fitness
     alt: 公路边停着一辆挂着前包的小轮折叠自行车，天上飞过一只羽毛球
     desc:
-      - 力量训练，乒乓球，羽毛球，骑行
+      - 为了维持体检报告不吓死个人，我会做一些力量训练，打羽毛球，以及骑折叠车乱晃
 
   - key: music
     order: 7
@@ -99,8 +99,8 @@ interests:
     alt: 舞台追光下摆着二胡、电吉他、MIDI 键盘和音箱，地上的效果器用线缆连接乐器与音箱
     desc:
       - 听：摇滚、后摇、器乐、音乐剧
-      - 奏：二胡、电二胡、电吉他、电贝斯、键盘、卡祖笛
-    list_title: 分享我喜欢的音乐
+      - 玩：电二胡、电吉他、电贝斯
+    list_title: 我爱听的
     list:
       - 木推瓜
       - 万能青年旅店
@@ -117,10 +117,10 @@ interests:
     order: 8
     icon: 💻
     zh: 编码
-    en: Coding
+    en: Engineering
     alt: 深夜的桌上，打开的 MacBook 屏幕里是 Claude 的对话界面，Claude Code 的小螃蟹趴在屏幕后面探出头，旁边一杯印着 java 的咖啡在冒热气
     desc:
-      - 通过编码获取薪水，也做一些个人项目
+      - 负责给大模型写的代码喝彩以及擦屁股
 
 pixel_order: [birding, music, gaming, fitness, writing, gardening, reading, coding]
 
