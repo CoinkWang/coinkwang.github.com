@@ -1,8 +1,19 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import type { AboutData } from '../lib/about';
 
 export interface Props {
   about: AboutData;
+}
+
+const aboutImages = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/about/*.{jpg,jpeg,png,webp,gif}',
+  { eager: true },
+);
+
+function resolveCover(cover: string): ImageMetadata | null {
+  return aboutImages[`../assets/about/${cover}`]?.default ?? null;
 }
 
 const { about } = Astro.props;
@@ -33,17 +44,30 @@ const sortedItems = [...about.interests].sort((a, b) => a.order - b.order);
             <details class="about-badges-collapsible">
               <summary class="about-badges-toggle">{item.works_title}</summary>
               <div style="text-align: center;">
-                {item.works.map((work) => (
-                  <>
-                    <img
-                      src={work.cover}
-                      width="200"
-                      style="display: block; max-width: 100%; border-radius: 8px; margin: 0 auto 0.5rem auto;"
-                    />
-                    <a href={work.url}>{work.title}</a>（{work.year}）
-                    <br />
-                  </>
-                ))}
+                {item.works.map((work) => {
+                  const localCover = resolveCover(work.cover);
+                  return (
+                    <>
+                      {localCover ? (
+                        <Image
+                          src={localCover}
+                          alt={`${work.title} 封面`}
+                          width={200}
+                          style="display: block; max-width: 100%; height: auto; border-radius: 8px; margin: 0 auto 0.5rem auto;"
+                        />
+                      ) : (
+                        <img
+                          src={work.cover}
+                          alt={`${work.title} 封面`}
+                          width="200"
+                          style="display: block; max-width: 100%; border-radius: 8px; margin: 0 auto 0.5rem auto;"
+                        />
+                      )}
+                      <a href={work.url}>{work.title}</a>（{work.year}）
+                      <br />
+                    </>
+                  );
+                })}
                 {item.wip && `${item.wip}（WIP）`}
               </div>
             </details>

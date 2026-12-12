@@ -68,7 +68,7 @@ tag:
 
 安定医院门诊楼的构造倒是和一般医院看上去无异。角落的书柜在排练一场话剧：形色各异的书籍被编号，绑上绳子，拴在自己的笼子里。笼门似乎敞开着，但迂回的观众们开场前就已心知肚明。
 
-![img](https://i.loli.net/2021/07/08/u3KXEZ4tFyJfbdj.png)
+![img](../src/assets/posts/2021-07-09-bipolar-disorder/u3KXEZ4tFyJfbdj.png)
 
 
 
@@ -78,11 +78,11 @@ tag:
 
 
 
-![Untitled.png](https://i.loli.net/2021/07/09/fjak5sKn7YgR4ew.png)
+![Untitled.png](../src/assets/posts/2021-07-09-bipolar-disorder/fjak5sKn7YgR4ew.png)
 
 
 
-![image.png](https://i.loli.net/2021/07/09/xdbwNW5mzlAyeqh.png)
+![image.png](../src/assets/posts/2021-07-09-bipolar-disorder/xdbwNW5mzlAyeqh.png)
 
 
 

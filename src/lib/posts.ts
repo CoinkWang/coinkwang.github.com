@@ -133,12 +133,23 @@ export function stripHtml(html: string): string {
     .replace(/<[^>]+>/g, '');
 }
 
-/**
- * Matches Liquid `post.content | strip_html | truncate: 100`
- * (100 characters total including the trailing "...").
- */
-export function getCardPreview(renderedHtml: string): string {
-  const plain = decodeHtmlEntities(stripHtml(renderedHtml)).trim();
+function stripMarkdownFallback(body: string): string {
+  return body
+    .replace(/^import\s+.+$/gm, '')
+    .replace(/^export\s+.+$/gm, '')
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/<[^>]+>/g, '')
+    .replace(/[#>*_`~]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function getCardPreview(renderedHtml: string, rawBody = ''): string {
+  const plain = renderedHtml
+    ? decodeHtmlEntities(stripHtml(renderedHtml)).trim()
+    : stripMarkdownFallback(rawBody);
   if (plain.length <= 100) {
     return plain;
   }
@@ -159,14 +170,15 @@ function extractFirstBlockHtml(renderedHtml: string): string {
   return trimmed;
 }
 
-/**
- * Matches jekyll-seo-tag's `<meta name="description">`:
- * first block excerpt stripped of HTML and whitespace-collapsed, with fallback.
- */
 export function getSeoDescription(
   renderedHtml: string,
   fallback: string = siteConfig.description,
+  rawBody = '',
 ): string {
+  if (!renderedHtml) {
+    const plainMd = stripMarkdownFallback(rawBody);
+    return plainMd ? plainMd.slice(0, 160) : fallback;
+  }
   const firstBlock = extractFirstBlockHtml(renderedHtml);
   const plain = decodeHtmlEntities(stripHtml(firstBlock)).replace(/\s+/g, ' ').trim();
   if (plain) return plain;
@@ -175,11 +187,10 @@ export function getSeoDescription(
   return fullPlain || fallback;
 }
 
-/**
- * Matches jekyll-feed's first-block `<summary type="html">`:
- * plain text of the first block with collapsed whitespace.
- */
-export function getAtomSummary(renderedHtml: string): string {
+export function getAtomSummary(renderedHtml: string, rawBody = ''): string {
+  if (!renderedHtml) {
+    return stripMarkdownFallback(rawBody).slice(0, 200);
+  }
   const firstBlock = extractFirstBlockHtml(renderedHtml);
   return decodeHtmlEntities(stripHtml(firstBlock)).replace(/\s+/g, ' ').trim();
 }
@@ -232,11 +243,13 @@ export async function getAllPosts(): Promise<NormalizedPost[]> {
         : null;
 
       const renderedHtml = entry.rendered?.html ?? '';
+      const rawBody = entry.body ?? '';
+      const filename = entry.filePath ? entry.filePath.split('/').pop() || `${entry.id}.md` : `${entry.id}.md`;
 
       normalized.push({
         entry,
         id: entry.id,
-        filename: `${entry.id}.md`,
+        filename,
         slug,
         urlPath: postUrlPath(slug),
         canonicalUrl: postCanonicalUrl(slug),
@@ -251,9 +264,9 @@ export async function getAllPosts(): Promise<NormalizedPost[]> {
         authors,
         alert,
         renderedHtml,
-        preview: getCardPreview(renderedHtml),
-        seoDescription: getSeoDescription(renderedHtml),
-        atomSummary: getAtomSummary(renderedHtml),
+        preview: getCardPreview(renderedHtml, rawBody),
+        seoDescription: getSeoDescription(renderedHtml, siteConfig.description, rawBody),
+        atomSummary: getAtomSummary(renderedHtml, rawBody),
       });
     }
 

@@ -14,7 +14,7 @@ ScreenFetch是一个开源工具，用于在Linux终端中获取桌面截图的�
 
 
 
-![mypc.png](https://i.loli.net/2018/12/29/5c26e7a686e31.png)
+![mypc.png](../src/assets/posts/2018-12-28-slove-screenfetch-error-on-mac/5c26e7a686e31.webp)
 
 
 
@@ -33,7 +33,7 @@ usage: readlink [-n] [file ...]
 
 
 
-![issue.png](https://i.loli.net/2018/12/29/5c26e7af68675.png)
+![issue.png](../src/assets/posts/2018-12-28-slove-screenfetch-error-on-mac/5c26e7af68675.webp)
 
 
 
@@ -41,7 +41,7 @@ usage: readlink [-n] [file ...]
 
 
 
-![gitfix.png](https://i.loli.net/2018/12/29/5c26e9283abe3.png)
+![gitfix.png](../src/assets/posts/2018-12-28-slove-screenfetch-error-on-mac/5c26e9283abe3.png)
 
 
 

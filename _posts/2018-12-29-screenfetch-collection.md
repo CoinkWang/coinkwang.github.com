@@ -12,7 +12,7 @@ date: 2018-12-29
 
 
 
-![fetch.png](https://i.loli.net/2018/12/29/5c2703dfd2c2f.png)
+![fetch.png](../src/assets/posts/2018-12-29-screenfetch-collection/5c2703dfd2c2f.png)
 
 
 

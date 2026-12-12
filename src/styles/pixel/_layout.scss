@@ -62,7 +62,8 @@ article:has(> .friend-links-container) {
     svg { display: block; max-width: none; }
   }
 
-  &.has-random-perch::after { display: none; }
+  &.has-random-perch::after,
+  &:has(.header-perch > svg)::after { display: none; }
 
   nav.split-nav {
     max-width: $wide-max;

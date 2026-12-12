@@ -27,7 +27,7 @@ sha1: 8bd466d6219c6d145985afeb5f4999037a205dbc
 
 [Rime Input Method Engine · 中州韻輸入法引擎](https://rime.im/) ，关于命名可以看[这篇文章](https://rime.im/blog/2016/04/14/qna-in-mtvu/) 。在各家输入法被曝光搜集用户隐私信息后，我开始寻找开源的输入产品，结识了这款文墨气息浓厚的输入引擎，支持的输入方式相当多，配置起来也很有趣。
 
-![rime.png](https://i.loli.net/2018/10/08/5bbb65acac5bf.png)
+![rime.png](../src/assets/posts/2018-10-08-rime-startup/5bbb65acac5bf.png)
 
 
 
@@ -50,7 +50,7 @@ cd ~/Library/Rime
 
 !Warning! : 配置时不要直接修改默认配置文件，正确的方式是新建 *.custom.yaml 格式的配置文件，优先级是高于默认的。
 
-![custom.png](https://i.loli.net/2018/10/08/5bbb707ca692d.png)
+![custom.png](../src/assets/posts/2018-10-08-rime-startup/5bbb707ca692d.png)
 
 
 
@@ -86,7 +86,7 @@ patch:
 
 我的样式：
 
-![shuxuguan.png](https://i.loli.net/2018/10/08/5bbb73cee23d6.png)
+![shuxuguan.png](../src/assets/posts/2018-10-08-rime-startup/5bbb73cee23d6.webp)
 
 ```yaml
 # squirrel.custom.yaml
@@ -111,9 +111,9 @@ patch:
 
 添加了特殊符号的输入，默认可以输入的符号写在symbols.yaml中，已经足够大部分情况使用了
 
-![bg.png](https://i.loli.net/2018/10/08/5bbb77627063e.png)
+![bg.png](../src/assets/posts/2018-10-08-rime-startup/5bbb77627063e.webp)
 
-![jm.png](https://i.loli.net/2018/10/08/5bbb77627a063.png)
+![jm.png](../src/assets/posts/2018-10-08-rime-startup/5bbb77627a063.png)
 
 
 

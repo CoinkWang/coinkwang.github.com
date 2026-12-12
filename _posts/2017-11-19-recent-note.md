@@ -22,15 +22,15 @@ print result.decode('hex')
 
 输入会被当作ping命令执行，竖线被过滤，命令长度限制在3个字符以内，尝试127.0.0.1&ls，列出文件
 
-![](https://i.loli.net/2017/11/19/5a1192adca3ad.png)
+![](../src/assets/posts/2017-11-19-recent-note/5a1192adca3ad.webp)
 
 转到you_find_upload.php，发现一个随机数
 
-![](https://i.loli.net/2017/11/19/5a1192addcc3d.png)
+![](../src/assets/posts/2017-11-19-recent-note/5a1192addcc3d.webp)
 
 发现是可以查看源码的
 
-![](https://i.loli.net/2017/11/19/5a1192ae0dfc8.png)
+![](../src/assets/posts/2017-11-19-recent-note/5a1192ae0dfc8.png)
 
 base64解码查看源码，尝试跨目录，发现../被过滤。
 
@@ -102,7 +102,7 @@ echo "answer:".mt_rand();
 
 抓包，修改zip文件后缀成png，记录随机数，丢到之前的脚本里跑出上传的目录
 
-![](https://i.loli.net/2017/11/19/5a1192ae115bf.png)
+![](../src/assets/posts/2017-11-19-recent-note/5a1192ae115bf.png)
 
 seed404 check:718797317 answer:1230306824
 
@@ -110,5 +110,5 @@ seed404 check:718797317 answer:1230306824
 
 得到flag：
 
-![](https://i.loli.net/2017/11/19/5a1192adbd276.png)
+![](../src/assets/posts/2017-11-19-recent-note/5a1192adbd276.png)
 

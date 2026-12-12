@@ -3,8 +3,18 @@
 
   var WIDE_QUERY = '(min-width: 1200px)';
   var SIDENOTE_GAP = 12;
+  var activeCleanup = null;
+
+  function teardown() {
+    if (typeof activeCleanup === 'function') {
+      activeCleanup();
+      activeCleanup = null;
+    }
+  }
 
   function init() {
+    teardown();
+
     var footnotesBlock = document.querySelector('.footnotes');
     if (!footnotesBlock) return;
 
@@ -13,6 +23,11 @@
 
     var refs = Array.from(article.querySelectorAll('sup[id^="fnref:"]'));
     if (refs.length === 0) return;
+
+    // Avoid duplicating sidenotes if already mounted on this article
+    article.querySelectorAll(':scope > aside.sidenotes').forEach(function (el) {
+      el.remove();
+    });
 
     document.body.classList.add('has-sidenotes');
 
@@ -26,6 +41,7 @@
     var sidenotesEl = document.createElement('aside');
     sidenotesEl.className = 'sidenotes';
     var sidenoteByRef = new Map();
+    var linkHandlers = [];
 
     refs.forEach(function (sup, idx) {
       var num = idx + 1;
@@ -33,7 +49,7 @@
       var content = contentMap[fnId] || '';
 
       // Force the visible label to the running index, so the badge/sidenote
-      // numbering matches even if kramdown id ordering differs.
+      // numbering matches even if source id ordering differs.
       var link = sup.querySelector('a');
       if (link) link.textContent = String(num);
 
@@ -45,14 +61,16 @@
       sidenoteByRef.set(sup, sn);
 
       if (link) {
-        link.addEventListener('click', function (e) {
+        var onClick = function (e) {
           if (window.matchMedia(WIDE_QUERY).matches) {
             e.preventDefault();
             return;
           }
           e.preventDefault();
           openPopup(num, content);
-        });
+        };
+        link.addEventListener('click', onClick);
+        linkHandlers.push([link, onClick]);
       }
     });
 
@@ -73,14 +91,21 @@
       document.body.style.overflow = '';
     }
 
-    popup.root.addEventListener('click', function (e) {
+    function onPopupClick(e) {
       if (e.target === popup.root) closePopup();
-    });
-    document.addEventListener('keydown', function (e) {
+    }
+
+    function onKeydown(e) {
       if (e.key === 'Escape' && popup.root.classList.contains('is-open')) closePopup();
-    });
+    }
+
+    popup.root.addEventListener('click', onPopupClick);
+    document.addEventListener('keydown', onKeydown);
+
+    var destroyed = false;
 
     function layoutSidenotes() {
+      if (destroyed) return;
       if (!window.matchMedia(WIDE_QUERY).matches) return;
       var articleTop = article.getBoundingClientRect().top + window.scrollY;
       var lastBottom = 0;
@@ -109,7 +134,24 @@
     } else {
       window.addEventListener('load', layoutSidenotes);
     }
-    setTimeout(layoutSidenotes, 300);
+    var initialTimer = setTimeout(layoutSidenotes, 300);
+
+    activeCleanup = function () {
+      destroyed = true;
+      clearTimeout(resizeTimer);
+      clearTimeout(initialTimer);
+      window.removeEventListener('resize', scheduleLayout);
+      window.removeEventListener('load', layoutSidenotes);
+      document.removeEventListener('keydown', onKeydown);
+      popup.root.removeEventListener('click', onPopupClick);
+      linkHandlers.forEach(function (pair) {
+        pair[0].removeEventListener('click', pair[1]);
+      });
+      closePopup();
+      popup.root.remove();
+      sidenotesEl.remove();
+      document.body.classList.remove('has-sidenotes');
+    };
   }
 
   function createPopup() {
@@ -129,9 +171,10 @@
     };
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
+  document.addEventListener('astro:before-swap', teardown);
+  document.addEventListener('astro:page-load', init);
+
+  if (document.readyState !== 'loading') {
     init();
   }
 })();

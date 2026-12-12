@@ -16,7 +16,7 @@ alert:
 
 文章里不会什么都有，学校老师也不会把什么都教给你，有很多问题得自己寻找答案，大学不同于高中，不会有老师天天盯着你让你学习，向你脑子里灌输知识。**自学非常重要**（划重点
 
-![img](https://ooo.0o0.ooo/2016/09/26/57e95777f0b8f.gif)
+![img](../src/assets/posts/2017-07-28-learn-computer-science/57e95777f0b8f.gif)
 
 # 0x01. 我们到底学些啥？
 
@@ -28,7 +28,7 @@ alert:
 
 计算机行业的发展方向相当多，你可以写程序当程序员，你也可以做产品测试，设计，美工，还可以学习信息安全去当黑客谈笑风生......还有物联网，数学建模，人工智能，机器学习，区块链.........（真是让人摸不着头脑.gif
 
-![](https://i.loli.net/2017/07/28/597b5d61ae781.gif)
+![](../src/assets/posts/2017-07-28-learn-computer-science/597b5d61ae781.gif)
 
 嗯....咱还是从简单的开始，一点点往下说吧（排名不分先后）
 
@@ -52,7 +52,7 @@ alert:
 
 大多数人应该都见过结尾为.doc的文档文件，按照素质教育的标准，咱们应该是高中学习Word，Excel，PPT这三款微软出品的办公软件，但由于各种各样的原因，可能有些同学没有接触过，那么你最好先去网上搜索，或者找朋友教你，至少先学会Word的使用。至于是使用盗版还是正版，我就不发表意见了，软件也好，游戏也好，国内的大环境让我们正版意识薄弱，不是一时半会儿能纠正过来的。给你们个信息，Office365家庭版订阅**一年**499人民币，可以激活5个账号，每个账号可以登陆5台设备，宿舍合购，每年只要九十九块八！全套服务带回家！（Word、Excel、PowerPoint、OneNote、Outlook、Publisher、Acess）
 
-![img](https://ooo.0o0.ooo/2016/09/27/57ea0bc2cbb70.jpg)
+![img](../src/assets/posts/2017-07-28-learn-computer-science/57ea0bc2cbb70.jpg)
 
 ## 4.初涉编程
 
@@ -60,7 +60,7 @@ alert:
 
 **别去纠结和争论到底学哪一种语言更好，那只会像给咸鱼撒盐一样浪费你的时间。**
 
-![img](https://ooo.0o0.ooo/2016/09/26/57e957fad5ef4.jpg)
+![img](../src/assets/posts/2017-07-28-learn-computer-science/57e957fad5ef4.jpg)
 
 按照**需求**和**兴趣**选择是最明智的办法，例如想开发 Android ，你可以学习 **JAVA** 或是**Kotlin**，想写 IOS ，胜此任的就是 **Objective-C** （Swift：喵喵喵？），想上手开发网站，可以学习 **HTML + CSS + JAVASCRIPT + PHP/JAVA**，想参加 ACM 竞赛，那不妨看看 **C语言** 和 **C++** ，想通过脚本语言来写一些小工具，**Python** 则是不错的选择。（JAVA和JAVASCRIPT除了长得像几乎没什么关系哦）
 
@@ -118,7 +118,7 @@ alert:
 
 当然强烈不推荐寝室 **开黑** **长时间** 玩网游（点名Dota2，LOL，守望先锋，CSGO，王者荣耀，PUBG，堡垒之夜
 
-![图片来自网络](https://ooo.0o0.ooo/2016/09/26/57e9554f233c0.jpg)
+![图片来自网络](../src/assets/posts/2017-07-28-learn-computer-science/57e9554f233c0.jpg)
 
 ## 5.Git
 
@@ -146,7 +146,7 @@ alert:
 
 数学自不必多说，编程需要良好的数学思维，你大概不需要像高中那样进行大量重复枯燥的演算，但一定要保持大脑的逻辑清晰，严密。
 
-![img](https://ooo.0o0.ooo/2016/09/27/57ea250e23fe4.jpg)
+![img](../src/assets/posts/2017-07-28-learn-computer-science/57ea250e23fe4.jpg)
 
 ## 9.硬件知识
 
@@ -194,7 +194,7 @@ alert:
 
 如果你对我所说的其他方向感兴趣，你可以先尝试自己了解一些相关知识，你所在的专业只是你的课程重心，而在计算机的学习中，自学占的比重大得多，专业并不能成为限制你发展的因素，兴趣第一。大学的时间是十分充裕的，合理安排，相信你很快就能找到自己感兴趣并打算去钻研的方向。
 
-![img](https://ooo.0o0.ooo/2016/09/26/57e95d60a15c3.jpg)
+![img](../src/assets/posts/2017-07-28-learn-computer-science/57e95d60a15c3.jpg)
 
 # 0x02 . 一些建议
 
@@ -216,7 +216,7 @@ alert:
 
 另如果可以，请减少浪费在 QQ ，空间，微博，微信上的时间，它们会让你的时间1s 1s的悄悄溜走，并将你整块的时间打碎。
 
-![img](https://ooo.0o0.ooo/2016/09/27/57ea24223ea10.jpg)
+![img](../src/assets/posts/2017-07-28-learn-computer-science/57ea24223ea10.jpg)
 
 
 
@@ -234,7 +234,7 @@ alert:
 
 只要你是在校大学生，拥有学生 edu 邮箱（我们是大一下学期发放的账号），所有产品，在校期间，全部免费使用。JetBrains公司拥有非常多好用的IDE，适合开发和学习。
 
-![img](https://ooo.0o0.ooo/2016/09/26/57e96560db6b2.png)
+![img](../src/assets/posts/2017-07-28-learn-computer-science/57e96560db6b2.png)
 
 
 

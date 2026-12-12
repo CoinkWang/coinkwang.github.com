@@ -12,11 +12,11 @@ alert:
 
 ## 构成及胜率
 
-![](https://i.loli.net/2017/10/04/59d474eb93d06.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d474eb93d06.png)
 
-![](https://i.loli.net/2017/10/04/59d475b87a5df.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d475b87a5df.png)
 
-![](https://i.loli.net/2017/10/04/59d474ea9db01.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d474ea9db01.png)
 
 （重置过一次胜率，3k以下鱼塘遨游胜率90+）
 
@@ -28,19 +28,19 @@ alert:
 
 ### 金卡
 
-![](https://i.loli.net/2017/10/04/59d4792d6bf06.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4792d6bf06.png)
 
 核心金卡，3只小狼都是野兽，会拉出1到2只鹰身女妖，提供单排雾 拉出/复活 小雾妖，爆发极高。
 
-![](https://i.loli.net/2017/10/04/59d4792d024fc.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4792d024fc.png)
 
 检索神器，这套的调度压力不大，不是特别黑的基本可以做到2到3金在手，可以当作稳定的检索卡，配合间谍可以稳定抽一张金卡（畏惧者）。
 
-![](https://i.loli.net/2017/10/04/59d4792fd1d69.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4792fd1d69.png)
 
 一般不用来吞噬自家生物，专吃对面低于6点的核心卡，吃，高于6点咋办？用雾调味然后吃。
 
-![](https://i.loli.net/2017/10/04/59d4792ce1b07.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4792ce1b07.png)
 
 怪物的金卡质量实在太高，一般用来复活林妖或者章鱼，这套卡组可以用吞噬的方式把金卡置入墓地再复活，灵活性非常高。
 
@@ -56,51 +56,51 @@ alert:
 
 ### 银卡
 
-![](https://i.loli.net/2017/10/04/59d4793002453.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4793002453.png)
 
 灵活性很高的一张中立卡，这套卡组里用来生成水鬼和蝙魔。
 
-![](https://i.loli.net/2017/10/04/59d4792dc2432.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4792dc2432.png)
 
 打艾瑞汀的功臣，也让带金天气的卡组很难受，当然不只是晴天，内战下雨爆蛋，对堆点卡组用毒液打个小爆发，很强的一张职业卡。
 
-![](https://i.loli.net/2017/10/04/59d4792bd555f.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4792bd555f.png)
 
 丑丑的大蛤蟆，过牌+爆点，不需要间谍的时候可以吃掉，17点的爆发，也可以处理鬼抽的小鸟之类（有点亏就是。
 
-![](https://i.loli.net/2017/10/04/59d4792d3a7fb.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4792d3a7fb.png)
 
 群岛杀手，对面造了一堆大哥结果给我做了嫁衣，起初是为了针对拉多带了吃巨馍馍和王子的，现在拉多亡了，但是北方还有很多卡组是南妮可（nikonikoni）把关键牌洗回卡组的，干脆吃掉以绝后患。当然，被蛤蟆吃掉的畏惧者，是不会触发佚亡的，依旧可以打出单卡17点的爆发。
 
-![](https://i.loli.net/2017/10/04/59d4792d1a7d5.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4792d1a7d5.png)
 
 怪物间谍，可以被上面双银吞噬，可以拉卡差+移动单位，无论是配合宝宝术还是拆对面站位combo都很好用。
 
-![](https://i.loli.net/2017/10/04/59d4792cde615.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4792cde615.png)
 
 长局追点终结技，因为天气的存在，对面会避开天气站位或放入天气站位，要注意的有几点：1，新版本不能对金卡生效。2，效果是向上取整的。3，注意能重置的单位。
 
 ### 铜卡
 
-![](https://i.loli.net/2017/10/04/59d4827bc3562.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4827bc3562.png)
 
 大鸟，提供美食和野兽词条，拉出小鸟。
 
-![](https://i.loli.net/2017/10/04/59d4827be701c.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4827be701c.png)
 
 小鸟，压缩牌库。
 
-![](https://i.loli.net/2017/10/04/59d4827c12f75.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4827c12f75.png)
 
-![](https://i.loli.net/2017/10/04/59d4827c8184c.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4827c8184c.png)
 
 吞噬两兄弟，蜥蜴人提供持续的吞噬能力，buff孽鬼，最后吞噬高点点数孽鬼一波爆发，蝙魔一方面提供坚韧，防止亏卡之后对面空过，也可以用来吃掉对面的间谍，牛尸，因为是任意站位，也可以用来转移战力到其他排，防伊格尼，宝宝术。
 
-![](https://i.loli.net/2017/10/04/59d4827ccd68d.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4827ccd68d.png)
 
 压缩牌库+多4点爆发，要注意被对面狮鹫清天气+偷雾妖很伤。。
 
-![](https://i.loli.net/2017/10/04/59d4827bb830d.png)
+![](../src/assets/posts/2017-10-04-gwent-dagon-consume/59d4827bb830d.png)
 
 单排天气解，转移墓地的功能有奇效，内战抢对面小雾妖开心的不行。（墓地和卡组同时有小雾妖的时候，触发的是卡组里的）
 

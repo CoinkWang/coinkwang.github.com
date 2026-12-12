@@ -40,6 +40,9 @@ jobs:
       - name: Run tests
         run: pnpm test
 
+      - name: Install CJK fallback font for OG cards
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-droid-fallback
+
       - name: Build with Astro
         run: pnpm build
 

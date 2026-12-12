@@ -14,10 +14,16 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/mdx": "^4.3.14",
+    "@astrojs/sitemap": "^3.7.7",
+    "@resvg/resvg-js": "^2.6.2",
     "@waline/client": "3.16.0",
     "astro": "^5.0.0",
     "sass-embedded": "^1.80.0",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6",
     "unist-util-visit": "^5.0.0",
+    "wawoff2": "^2.0.1",
     "yaml": "^2.7.0"
   },
   "devDependencies": {

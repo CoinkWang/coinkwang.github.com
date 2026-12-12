@@ -55,7 +55,7 @@ date: 2018-10-10
 
 官方的开发工具其实是三样工具的组合：模拟器，编辑器和调试器
 
-![weapp.png](https://i.loli.net/2018/10/11/5bbecfecd23a8.png)
+![weapp.png](../src/assets/posts/2018-10-10-wechat-dev/5bbecfecd23a8.png)
 
 模拟器模拟的只是屏幕大小，内核并不能模拟，将就着用。
 
@@ -75,7 +75,7 @@ WXSS和CSS在高亮方面几乎没有区别，直接把高亮设置成CSS即可�
 
 
 
-![final.png](https://i.loli.net/2018/10/11/5bbf4134475c9.png)
+![final.png](../src/assets/posts/2018-10-10-wechat-dev/5bbf4134475c9.png)
 
 
 

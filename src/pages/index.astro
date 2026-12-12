@@ -12,7 +12,7 @@ const posts = allPosts.slice(0, pageSize);
 ---
 <BaseLayout
   title={buildHeadTitle()}
-  ogTitle={siteConfig.seoTitle}
+  ogTitle={siteConfig.title}
   description={siteConfig.description}
   canonicalUrl={pageCanonicalUrl(1)}
   relNext={totalPages > 1 ? pageCanonicalUrl(2) : null}

@@ -6,6 +6,7 @@ export const RESERVED_SLUGS = new Set([
   'links',
   '404',
   'feed.xml',
+  'og',
   'page',
   'life',
   'fiction',
@@ -47,6 +48,10 @@ export function feedCanonicalUrl(): string {
   return `${siteConfig.siteUrl}/feed.xml`;
 }
 
+export function ogImageUrl(slug?: string): string {
+  return `${siteConfig.siteUrl}/og/${slug ? encodeURIComponent(slug) : 'default'}.png`;
+}
+
 export function tagUrlPath(tag: string): string {
   return `/${tag}.html`;
 }
@@ -70,12 +75,12 @@ export function buildHeadTitle(options: HeadTitleOptions = {}): string {
   const { pageTitle, pageNum, totalPages } = options;
 
   if (pageNum && pageNum > 1 && totalPages) {
-    return `Page ${pageNum} of ${totalPages} for ${siteConfig.seoTitle} | ${siteConfig.seoDescriptionTitle}`;
+    return `第 ${pageNum} 页 / 共 ${totalPages} 页 | ${siteConfig.title}`;
   }
 
   if (pageTitle) {
-    return `${smartifyTitle(pageTitle)} | ${siteConfig.seoTitle}`;
+    return `${smartifyTitle(pageTitle)} | ${siteConfig.title}`;
   }
 
-  return `${siteConfig.seoTitle} | ${siteConfig.seoDescriptionTitle}`;
+  return `${siteConfig.title} | ${siteConfig.description}`;
 }

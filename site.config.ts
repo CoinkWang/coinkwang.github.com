@@ -34,12 +34,9 @@ export interface HeaderPageLink {
 export interface SiteConfig {
   siteUrl: string;
   title: string;
-  /** Title string as rendered in <title> by jekyll-seo-tag (without the pipe separator) */
-  seoTitle: string;
   description: string;
-  /** Description string with typographic apostrophe for <title> parity */
-  seoDescriptionTitle: string;
   lang: string;
+  locale: string;
   copyrightStartYear: number;
   author: {
     name: string;
@@ -58,10 +55,9 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   siteUrl: 'https://coink.wang',
   title: 'Coink | DO BOOM!',
-  seoTitle: 'Coink DO BOOM!',
   description: "Coink's Blog",
-  seoDescriptionTitle: 'Coink’s Blog',
-  lang: 'en',
+  lang: 'zh-CN',
+  locale: 'zh_CN',
   copyrightStartYear: 2015,
   author: {
     name: 'CoinkWang',

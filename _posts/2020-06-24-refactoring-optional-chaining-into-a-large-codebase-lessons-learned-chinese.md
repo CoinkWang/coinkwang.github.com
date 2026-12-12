@@ -18,7 +18,7 @@ tag:
 
 授权翻译：Coink
 
-![https://memegenerator.net/img/instances/84759102/-.jpg](https://memegenerator.net/img/instances/84759102/-.jpg)
+![../src/assets/posts/2020-06-24-refactoring-optional-chaining-into-a-large-codebase-lessons-learned-chinese/9b67686b92.jpg](../src/assets/posts/2020-06-24-refactoring-optional-chaining-into-a-large-codebase-lessons-learned-chinese/9b67686b92.jpg)
 
 现在 [可选链操作符](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/%E5%8F%AF%E9%80%89%E9%93%BE) 已被 [支持](https://caniuse.com/#feat=mdn-javascript_operators_optional_chaining)，我最终也决定用它来重构 [Mavo](https://mavo.io/)  (好好好，我们也提供了一个转译版本来适配旧浏览器，都坐下)。我等这一刻很久了，我认为可选链操作符是自 箭头函数 和 模板字符串 以来，最重要的 JS 语法改进。没错，我认为它甚至比  async/await 还要重要，因为能被它改进的代码实在是太多了，属性访问操作几乎*遍布各处*。
 
@@ -342,7 +342,7 @@ if (element) {
 
 Razvan Caliman 在 Twitter 上指出:
 
-![twitter_screenshot](https://i.loli.net/2020/06/24/rizKMP79ONbuCRF.png)
+![twitter_screenshot](../src/assets/posts/2020-06-24-refactoring-optional-chaining-into-a-large-codebase-lessons-learned-chinese/rizKMP79ONbuCRF.webp)
 
 感谢分享您的经验！
 

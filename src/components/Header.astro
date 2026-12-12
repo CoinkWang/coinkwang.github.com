@@ -8,7 +8,7 @@ export interface Props {
 
 const { currentPath = '' } = Astro.props;
 ---
-<header class="site-header shadow shadow-hover">
+<header class="site-header shadow shadow-hover" transition:animate="none">
   <nav class="border split-nav">
     <div class="nav-brand" style="max-width: 75%;">
       <h4><a href="/">{siteConfig.title}</a></h4>

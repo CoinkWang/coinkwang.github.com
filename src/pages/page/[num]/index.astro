@@ -35,7 +35,7 @@ const { posts, currentPage, totalPages } = Astro.props;
 ---
 <BaseLayout
   title={buildHeadTitle({ pageNum: currentPage, totalPages })}
-  ogTitle={siteConfig.seoTitle}
+  ogTitle={siteConfig.title}
   description={siteConfig.description}
   canonicalUrl={pageCanonicalUrl(currentPage)}
   relPrev={pageCanonicalUrl(currentPage - 1)}

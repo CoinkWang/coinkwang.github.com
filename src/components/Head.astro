@@ -1,7 +1,8 @@
 ---
 import '@active-theme';
+import { ClientRouter } from 'astro:transitions';
 import { siteConfig } from '../../site.config';
-import { feedCanonicalUrl } from '../lib/urls';
+import { feedCanonicalUrl, ogImageUrl } from '../lib/urls';
 
 export interface Props {
   title: string;
@@ -9,6 +10,7 @@ export interface Props {
   canonicalUrl: string;
   ogType?: 'website' | 'article';
   ogTitle?: string;
+  ogImage?: string;
   publishedTime?: string;
   authorName?: string;
   relPrev?: string | null;
@@ -20,7 +22,8 @@ const {
   description = siteConfig.description,
   canonicalUrl,
   ogType = 'website',
-  ogTitle = siteConfig.seoTitle,
+  ogTitle = siteConfig.title,
+  ogImage = ogImageUrl(),
   publishedTime,
   authorName,
   relPrev = null,
@@ -40,6 +43,8 @@ const jsonLd =
         datePublished: publishedTime,
         description,
         headline: ogTitle,
+        image: ogImage,
+        inLanguage: siteConfig.lang,
         mainEntityOfPage: {
           '@type': 'WebPage',
           '@id': canonicalUrl,
@@ -55,7 +60,8 @@ const jsonLd =
         },
         description,
         headline: ogTitle,
-        name: siteConfig.seoTitle,
+        inLanguage: siteConfig.lang,
+        name: siteConfig.title,
         url: canonicalUrl,
       };
 
@@ -71,24 +77,29 @@ const themeStyle = siteConfig.themeStyle;
   <link rel="manifest" href="/assets/favicon/site.webmanifest" />
   <link rel="mask-icon" href="/assets/favicon/safari-pinned-tab.svg" color="#5bbad5" />
   <meta name="msapplication-TileColor" content="#da532c" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content={themeStyle === 'pixel' ? '#0c1714' : '#ffffff'} />
   <title>{title}</title>
   <meta property="og:title" content={ogTitle} />
   {authorName && <meta name="author" content={authorName} />}
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content={siteConfig.locale} />
   <meta name="description" content={description} />
   <meta property="og:description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
   <meta property="og:url" content={canonicalUrl} />
-  <meta property="og:site_name" content={siteConfig.seoTitle} />
+  <meta property="og:site_name" content={siteConfig.title} />
   <meta property="og:type" content={ogType} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   {ogType === 'article' && publishedTime && (
     <meta property="article:published_time" content={publishedTime} />
   )}
   {relPrev && <link rel="prev" href={relPrev} />}
   {relNext && <link rel="next" href={relNext} />}
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="twitter:title" content={ogTitle} />
+  <meta name="twitter:image" content={ogImage} />
+  <link rel="sitemap" href="/sitemap-index.xml" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   {themeStyle === 'pixel' && (
     <>
@@ -102,7 +113,6 @@ const themeStyle = siteConfig.themeStyle;
         />
       )}
       <link rel="stylesheet" href="/assets/fonts/pixel.css" />
-      <meta name="theme-color" content="#0c1714" />
     </>
   )}
   {themeStyle === 'glance' && <link rel="stylesheet" href="/assets/css/fonts.css" />}
@@ -112,4 +122,5 @@ const themeStyle = siteConfig.themeStyle;
     href={feedCanonicalUrl()}
     title={siteConfig.title}
   />
+  <ClientRouter />
 </head>

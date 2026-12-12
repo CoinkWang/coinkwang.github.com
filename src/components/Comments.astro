@@ -11,41 +11,59 @@ const { serverUrl, path } = Astro.props;
 <div id="waline" data-server-url={serverUrl} data-waline-path={path}></div>
 
 <script>
-  import { init } from '@waline/client';
+  import { init, type WalineInstance } from '@waline/client';
   import { perchAvatars } from '../scripts/perch-avatar.js';
 
-  const el = document.getElementById('waline');
-  if (el) {
-    const serverURL = el.dataset.serverUrl;
-    const path = el.dataset.walinePath;
+  let walineInstance: WalineInstance | null = null;
 
-    if (serverURL && path) {
-      // Register capture-phase avatar error fallback before Waline mounts
-      perchAvatars(el);
-
-      init({
-        el: '#waline',
-        serverURL,
-        path,
-        lang: 'zh-CN',
-        dark: false,
-        login: 'enable',
-        meta: ['nick', 'mail', 'link'],
-        requiredMeta: ['nick'],
-        locale: {
-          nickError: '请填写昵称',
-          sofa: '这篇文章暂时还没有留言。',
-          placeholder: '',
-        },
-        emoji: false,
-        search: false,
-        imageUploader: false,
-        reaction: false,
-        pageview: false,
-        comment: false,
-        noCopyright: true,
-        noRss: true,
-      });
+  function unmountWaline() {
+    if (walineInstance) {
+      walineInstance.destroy();
+      walineInstance = null;
     }
   }
+
+  function mountWaline() {
+    unmountWaline();
+
+    const el = document.getElementById('waline');
+    if (!el) return;
+
+    const serverURL = el.dataset.serverUrl;
+    const path = el.dataset.walinePath;
+    if (!serverURL || !path) return;
+
+    // Register capture-phase avatar error fallback before Waline mounts
+    if (!el.dataset.perchAvatarsBound) {
+      perchAvatars(el);
+      el.dataset.perchAvatarsBound = '1';
+    }
+
+    walineInstance = init({
+      el: '#waline',
+      serverURL,
+      path,
+      lang: 'zh-CN',
+      dark: false,
+      login: 'enable',
+      meta: ['nick', 'mail', 'link'],
+      requiredMeta: ['nick'],
+      locale: {
+        nickError: '请填写昵称',
+        sofa: '这篇文章暂时还没有留言。',
+        placeholder: '',
+      },
+      emoji: false,
+      search: false,
+      imageUploader: false,
+      reaction: false,
+      pageview: false,
+      comment: false,
+      noCopyright: true,
+      noRss: true,
+    });
+  }
+
+  document.addEventListener('astro:before-swap', unmountWaline);
+  document.addEventListener('astro:page-load', mountWaline);
 </script>

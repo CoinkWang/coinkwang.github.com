@@ -47,7 +47,7 @@ date: 2018-10-21
 
    [中国科大的学号演变史](http://aga.ustc.edu.cn/site/ustc_xyh/xyh/cnt/?id=18185)
 
-   ![zkdbs.png](https://i.loli.net/2018/10/10/5bbdbced5a25d.png)
+   ![zkdbs.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bbdbced5a25d.png)
 
    推出9211B026
 
@@ -63,7 +63,7 @@ date: 2018-10-21
 
    直接google“白帽子大赛，黑客不神秘”，会得到这次小聚的[演示文稿](http://home.ustc.edu.cn/~boj/whitehat/#/) ，但是翻遍了也没找到聚会地点，后来想到去 Linux 用户协会查找通知，得到3A202
 
-   ![lug.png](https://i.loli.net/2018/10/10/5bbdbcb97ff3f.png)
+   ![lug.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bbdbcb97ff3f.webp)
 
 **flag{G00G1E-is-always-YOUR-FRIEND}**
 
@@ -81,7 +81,7 @@ date: 2018-10-21
 >
 > 比如前几天，中国科学技术大学学生 Linux 用户协会在中区游园会摆摊招新（[注 2](https://lug.ustc.edu.cn/wiki/lug/contribute)），发现学校居然为每个参加游园会的同学准备了一张精美的集章卡片：
 >
-> ![card.jpg](https://i.loli.net/2018/10/15/5bc42ac6d8dbc.jpg)
+> ![card.jpg](../src/assets/posts/2018-10-21-hackergame2018-notes/5bc42ac6d8dbc.jpg)
 >
 > 到每个社团的摊位上收集盖章，到达一定数量就有礼品赠送。
 >
@@ -119,7 +119,7 @@ sublime和VSCode均可使用按下鼠标滚轮选择代码块，也有其他快�
 
 
 
-![fix.png](https://i.loli.net/2018/10/13/5bc1a6da4cd8e.png)
+![fix.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bc1a6da4cd8e.png)
 
 ​                                                                                                                      
 
@@ -288,7 +288,7 @@ int main(){
 
 知道文档是压缩包形式就好办了。flag里一个字符占一行，去掉回车查看：
 
-![openoffice.png](https://i.loli.net/2018/10/10/5bbdea4a98c50.png)
+![openoffice.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bbdea4a98c50.png)
 
 **flag{xlsx,pptx,docx_are_just_zip_files}**
 
@@ -347,7 +347,7 @@ function isLatestHEICORE() {
 
 直接下载浏览器或修改UA，请求题目链接（非官网链接），得到flag
 
-![heicore.png](https://i.loli.net/2018/10/10/5bbdec1598054.png)
+![heicore.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bbdec1598054.png)
 
 这个版本号就是redcore用的Chrome版本号。
 
@@ -436,7 +436,7 @@ q
 
 尝试root，me，whoiam等各种口令无果，也没发现其他漏洞，故转向页面请求，观察network，发现Status Code为：
 
-![sc.png](https://i.loli.net/2018/10/13/5bc2068113e0d.png)
+![sc.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bc2068113e0d.png)
 
 输入TEAPOT，得到flag
 
@@ -542,7 +542,7 @@ with open('./malbolge.txt', 'r') as f:
 
 
 
-![huaji.png](https://i.loli.net/2018/10/20/5bcaa89f88125.png)
+![huaji.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bcaa89f88125.png)
 
 
 
@@ -621,7 +621,7 @@ plt.show()
 
 ```
 
-![meow.png](https://i.loli.net/2018/10/13/5bc1a867e5cd8.png)
+![meow.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bc1a867e5cd8.png)
 
 
 
@@ -746,7 +746,7 @@ google一下发现是UUencode，第一个字符是长度描述，如果写入字
 >
 > 众所周知，猫怕黄瓜
 >
-> ![cat.gif](https://i.loli.net/2018/10/15/5bc42ca7792a7.gif)
+> ![cat.gif](../src/assets/posts/2018-10-21-hackergame2018-notes/5bc42ca7792a7.gif)
 >
 > 你知道猫咪为什么怕黄瓜吗？
 >
@@ -797,7 +797,7 @@ exit()
 >
 > 一方面是经过膨胀社 2000 名记者和多层编辑花了十几个月来组稿的报道，另一方面是罕见的多家大公司的驳斥，这其中的真真假假，吃瓜群众根本看不透。
 >
-> ![boom.png](https://i.loli.net/2018/10/15/5bc42ce2b646e.png)
+> ![boom.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bc42ce2b646e.png)
 >
 > 虽然我们目前还没有搞到这个芯片的样本（搞到之后可能会加一道新题），但是我们准备了一个简单的红石电路给你逆向。
 >
@@ -817,7 +817,7 @@ exit()
 
 没有买MC，找到一个存档编辑器叫MCedit，打开瞅瞅：
 
-![mc.png](https://i.loli.net/2018/10/21/5bcc2759b469f.png)
+![mc.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bcc2759b469f.png)
 
 
 
@@ -855,17 +855,17 @@ exit()
 
 
 
-![yin.png](https://i.loli.net/2018/10/21/5bcc2f0524284.png)
+![yin.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bcc2f0524284.png)
 
 
 
 
 
-![yang.png](https://i.loli.net/2018/10/21/5bcc2f051d426.png)
+![yang.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bcc2f051d426.png)
 
 
 
-![方位图表.png](https://i.loli.net/2018/10/21/5bcc302ce2107.png)
+![方位图表.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bcc302ce2107.png)
 
 
 
@@ -938,7 +938,7 @@ TODO
 
 给了源程序，丢到IDA里，看一下main和__init
 
-![init.png](https://i.loli.net/2018/10/22/5bcd6371e4cf6.png)
+![init.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bcd6371e4cf6.png)
 
 
 
@@ -958,7 +958,7 @@ TODO
 
 看一下__err函数：
 
-![err.png](https://i.loli.net/2018/10/22/5bcd6371dd8e6.png)
+![err.png](../src/assets/posts/2018-10-21-hackergame2018-notes/5bcd6371dd8e6.png)
 
 
 
@@ -1139,7 +1139,7 @@ flag文件里是:
 >
 > ## Hint
 >
-> ![Github](https://camo.githubusercontent.com/b34a1872f29015c70fbb373526c5b411d57047d6/68747470733a2f2f6173736574732d63646e2e6769746875622e636f6d2f696d616765732f6d6f64756c65732f6c6f676f735f706167652f4769744875622d4d61726b2e706e67)
+> ![Github](../src/assets/posts/2018-10-21-hackergame2018-notes/GitHub-Mark.png)
 
 
 

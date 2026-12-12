@@ -21,13 +21,13 @@ tag:
 
 正面：
 
-![Snipaste_2020-05-05_13-13-11.png](https://i.loli.net/2020/05/05/nvjk82CU3FtcxLI.png)
+![Snipaste_2020-05-05_13-13-11.png](../src/assets/posts/2020-05-04-real-young-blood/nvjk82CU3FtcxLI.png)
 
 他们的理解太迅速、太官方了，让我不禁想到一件事儿：我借过室友手机，在京东上给我写的书打了五星好评。
 
 非正面：
 
-![Snipaste_2020-05-05_13-09-10.png](https://i.loli.net/2020/05/05/Fnsx6DU2gvfHR4V.png)
+![Snipaste_2020-05-05_13-09-10.png](../src/assets/posts/2020-05-04-real-young-blood/Fnsx6DU2gvfHR4V.webp)
 
 造成这样评论分化严重的原因，我认为是：割裂。
 
@@ -39,9 +39,9 @@ tag:
 
 问题出在剪辑的视频。
 
-![1.png](https://i.loli.net/2020/05/05/CcV7pDeNJad8lyX.png)
+![1.png](../src/assets/posts/2020-05-04-real-young-blood/CcV7pDeNJad8lyX.png)
 
-![2.png](https://i.loli.net/2020/05/05/JMvwclO6z17T8ua.png)
+![2.png](../src/assets/posts/2020-05-04-real-young-blood/JMvwclO6z17T8ua.png)
 
 顶尖的学习设备，昂贵的模型玩具。
 

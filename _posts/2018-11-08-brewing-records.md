@@ -19,7 +19,7 @@ alert:
 
 
 
-![beans.jpg](https://i.loli.net/2018/11/08/5be3a70f14dff.jpg)
+![beans.jpg](../src/assets/posts/2018-11-08-brewing-records/5be3a70f14dff.jpg)
 
 
 |   |   |   |
@@ -29,7 +29,7 @@ alert:
 
 以及早就被我喝光的高斯日晒耶加
 
-![IMG_20181029_111148.jpg](https://i.loli.net/2018/11/08/5be3a8cbeee31.jpg)
+![IMG_20181029_111148.jpg](../src/assets/posts/2018-11-08-brewing-records/5be3a8cbeee31.jpg)
 
 
 

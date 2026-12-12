@@ -49,7 +49,7 @@ XM3 有自适应模式，根据麦克风接受到的声音判断用户当前状�
 
 我对音质方面没什么研究，但 XM3 绝对是我听过所有耳机中实力最强的。
 
-![Snipaste_2020-02-21_16-40-35.png](https://i.loli.net/2020/02/21/8j7CIy6cB4AQSRp.png)
+![Snipaste_2020-02-21_16-40-35.png](../src/assets/posts/2019-11-23-sony-1000XM3-experience-report/8j7CIy6cB4AQSRp.png)
 
 
 

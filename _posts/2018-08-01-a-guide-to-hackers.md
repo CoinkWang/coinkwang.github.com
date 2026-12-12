@@ -23,7 +23,7 @@ tag:
 
 我们决定通过十个章节，尽量多的介绍黑客与安全相关的基础知识，在各个领域小伙伴们的帮助下，共同完成了这本书。接着便是漫长的审核和修改阶段，由于稿件的质量和格式不够标准，前前后后经历了长达两年的修改与校对，最终于2018年中旬送印。
 
-![Snipaste_2018-08-01_22-58-32.png](https://i.loli.net/2018/08/01/5b61ce4866329.png)
+![Snipaste_2018-08-01_22-58-32.png](../src/assets/posts/2018-08-01-a-guide-to-hackers/5b61ce4866329.png)
 
 稿件的版本更迭（没有使用md而是使用了word，所以没有用什么版本管理工具）
 
@@ -39,11 +39,11 @@ tag:
 
 
 
-![065791-01.jpg](https://i.loli.net/2018/08/02/5b61dbffcf94e.jpg)
+![065791-01.jpg](../src/assets/posts/2018-08-01-a-guide-to-hackers/5b61dbffcf94e.jpg)
 
 
 
-![789376EF4A7C7C9A7D96154B2D9FC0C9.png](https://i.loli.net/2018/08/01/5b61bb1e84571.png)
+![789376EF4A7C7C9A7D96154B2D9FC0C9.png](../src/assets/posts/2018-08-01-a-guide-to-hackers/5b61bb1e84571.png)
 
 
 

@@ -27,7 +27,7 @@ categories:
 匹配的字符串替换到客户端，也就是一个语言本地化的小bug，影响不大估计不会封，因为可
 
 以带动更名卡的销售。。。。。（g fat：计划通get√
-上效果：![精英AK](https://ooo.0o0.ooo/2016/03/24/56f4156208a3f.jpg)
+上效果：![精英AK](../src/assets/posts/2016-02-01-CSGO-rename-bug/56f4156208a3f.jpg)
 
 
 

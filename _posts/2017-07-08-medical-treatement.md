@@ -21,7 +21,7 @@ date:   2017-07-08 11:44:58
 
 **异维A酸** 【抑制皮肤腺分泌】 副作用较大，不过还好都是可逆的...（给张图自己体会
 
-![d43c4f6cc280f9cbf0f951f85995605e_r.png](https://i.loli.net/2017/07/26/5978952b7021f.png)
+![d43c4f6cc280f9cbf0f951f85995605e_r.png](../src/assets/posts/2017-07-08-medical-treatement/5978952b7021f.png)
 
 这玩意同时也称 13-cis Retinoic acid。在胚胎形成过程中，Hox gene是胚胎头尾方向的一个计划书，它负责决定胚胎什么部位长出什么样的结构，而Hox gene受Retinoic acid浓度的影响...异维A酸用药期间会导致胎儿畸形。~~还好我连女朋友都没有真是舒了一口气呢~~
 

@@ -18,7 +18,7 @@ date: 2017-10-27
 
 
 
-![](https://i.loli.net/2017/10/27/59f29d6eea09a.png)
+![](../src/assets/posts/2017-10-27-typecho-0day/59f29d6eea09a.webp)
 
 
 
@@ -26,7 +26,7 @@ date: 2017-10-27
 
 
 
-![](https://i.loli.net/2017/10/27/59f29d6f01a6b.png)
+![](../src/assets/posts/2017-10-27-typecho-0day/59f29d6f01a6b.webp)
 
 
 
@@ -34,7 +34,7 @@ date: 2017-10-27
 
 
 
-![](https://i.loli.net/2017/10/27/59f29ff96ef44.png)
+![](../src/assets/posts/2017-10-27-typecho-0day/59f29ff96ef44.png)
 
 
 
@@ -42,7 +42,7 @@ date: 2017-10-27
 
 
 
-![](https://i.loli.net/2017/10/27/59f2a0e790302.png)
+![](../src/assets/posts/2017-10-27-typecho-0day/59f2a0e790302.png)
 
 
 
@@ -281,11 +281,11 @@ C:\Users\Coink\Desktop\Sec\typecho\var\Typecho\Widget\Helper\Layout.php:
 
 
 
-![](https://i.loli.net/2017/10/27/59f3409aca73e.png)
+![](../src/assets/posts/2017-10-27-typecho-0day/59f3409aca73e.png)
 
 对于不自动删除安装文件的解释：
 
-![](https://i.loli.net/2017/10/27/59f341c0697af.png)
+![](../src/assets/posts/2017-10-27-typecho-0day/59f341c0697af.webp)
 
 
 
@@ -293,7 +293,7 @@ C:\Users\Coink\Desktop\Sec\typecho\var\Typecho\Widget\Helper\Layout.php:
 
 
 
-![](https://i.loli.net/2017/10/27/59f34dcc7e91f.png)
+![](../src/assets/posts/2017-10-27-typecho-0day/59f34dcc7e91f.webp)
 
 
 

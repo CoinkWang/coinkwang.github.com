@@ -12,7 +12,7 @@ alert:
 突然有一天：
 
 
-![](https://ooo.0o0.ooo/2016/07/29/579b830ca36e5.png)
+![](../src/assets/posts/2016-07-28-wooyun-drops/579b830ca36e5.png)
 
 作为局外人我就不妄加评论什么了，Fork来的Drops文章，供查阅。
 

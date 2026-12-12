@@ -63,7 +63,7 @@ prototype 是怎样实现继承的呢？这里涉及一个属性：\_\_proto\_\_
 
 调用一个实例对象内部的方法或属性时，js引擎会首先在对象内部查找，若找不到，则会继续从对象的\_\_proto\_\_属性中查找，若这次依然没找到，则会去访问\_\_proto\_\_的\_\_proto\_\_，如此循环直到找到需要的东西，或是找到尽头——Object的\_\_proto\_\_为null，这样链式的调用被称为**原型链**。这里的 \_\_proto\_\_ 就指向类的原型（prototype）。
 
-![Snipaste_2020-01-30_18-01-30.png](https://i.loli.net/2020/01/30/iA6ZeaTR7wMDpFx.png)
+![Snipaste_2020-01-30_18-01-30.png](../src/assets/posts/2020-01-29-javascript-prototype-pollution/iA6ZeaTR7wMDpFx.webp)
 
 ```javascript
 bird.__proto__ === Bird.prototype // true
@@ -186,9 +186,9 @@ innocentObj.hello // 1
 
 Lodash 中就有这样的 merge 实现，并且被发现存在漏洞（**CVE-2019-10744**）影响版本 < 4.17.12，看一下[修复方式](https://github.com/lodash/lodash/commit/e77d68121ff00ba86b53eed5893d35adfe94c9dd#diff-0874e5f9b48ed68be725d581f7d72647R6602)：
 
-![1.png](https://i.loli.net/2020/01/31/coERXxVakMwCt3D.png)
+![1.png](../src/assets/posts/2020-01-29-javascript-prototype-pollution/coERXxVakMwCt3D.png)
 
-![2.png](https://i.loli.net/2020/01/31/afZFsTC5w9Vkeln.png)
+![2.png](../src/assets/posts/2020-01-29-javascript-prototype-pollution/afZFsTC5w9Vkeln.png)
 
 1. 在赋值取 key 的过程中，需要进行判断，key不能为"\_\_proto\_\_"或"constructor"。
 2. sourceURL可能被注入，需要用```hasOwnProperty```判断sourceURL是否是本身属性，而非原型链上的属性。并且对sourceURL进行过滤，防止恶意输入进行命令执行。

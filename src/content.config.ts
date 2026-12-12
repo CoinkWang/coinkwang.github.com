@@ -3,9 +3,9 @@ import { glob } from 'astro/loaders';
 
 const posts = defineCollection({
   loader: glob({
-    pattern: '*.md',
+    pattern: '*.{md,mdx}',
     base: './_posts',
-    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ''),
   }),
   schema: z.object({
     title: z.union([z.string(), z.number()]).nullable().optional(),

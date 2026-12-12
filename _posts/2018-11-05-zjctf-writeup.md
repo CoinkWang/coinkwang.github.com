@@ -51,7 +51,7 @@ date: 2018-11-05
 
 
 
-![安全法.png](https://i.loli.net/2018/11/05/5bdfbc46caf1e.png)
+![安全法.png](../src/assets/posts/2018-11-05-zjctf-writeup/5bdfbc46caf1e.png)
 
 
 
@@ -59,7 +59,7 @@ date: 2018-11-05
 
 
 
-![netsecflag.png](https://i.loli.net/2018/11/05/5bdfbc46d4dc9.png)
+![netsecflag.png](../src/assets/posts/2018-11-05-zjctf-writeup/5bdfbc46d4dc9.png)
 
 
 
@@ -91,7 +91,7 @@ date: 2018-11-05
 
 #### Solution
 
-![俄罗斯方块.png](https://i.loli.net/2018/11/05/5bdfbfd816d67.png)
+![俄罗斯方块.png](../src/assets/posts/2018-11-05-zjctf-writeup/5bdfbfd816d67.webp)
 
 
 
@@ -154,13 +154,13 @@ public class b {
 
 图片隐写，先用binwalk分析
 
-![binwalk.png](https://i.loli.net/2018/11/05/5bdfc29e20e5a.png)
+![binwalk.png](../src/assets/posts/2018-11-05-zjctf-writeup/5bdfc29e20e5a.png)
 
 foremost提取出其中的各种文件，中途晕头转向的过程就不提了，最后结果是：
 
 在ole文件中得到假flag：
 
-![ole.png](https://i.loli.net/2018/11/05/5bdfc6b9b7bc3.png)
+![ole.png](../src/assets/posts/2018-11-05-zjctf-writeup/5bdfc6b9b7bc3.png)
 
 用这个字符串当作密码解密rar压缩包，得到一张图片，二进制分析图片得到真flag：
 
@@ -210,7 +210,7 @@ Psss:主办方很坏的在内网提供了压缩包爆破工具，是个狠人.jp
 
 追踪TCP流，发现一段疑似有用的信息：
 
-![udp.png](https://i.loli.net/2018/11/07/5be2c4df5b558.png)
+![udp.png](../src/assets/posts/2018-11-05-zjctf-writeup/5be2c4df5b558.webp)
 
 
 
@@ -248,13 +248,13 @@ Psss:主办方很坏的在内网提供了压缩包爆破工具，是个狠人.jp
 
 在console里把score改成大于30000，发送POST请求，服务器会返回一张图片，加上游戏开始前页面三张图，一共是四张。
 
-![4img.png](https://i.loli.net/2018/11/07/5be2d186bc66c.png)
+![4img.png](../src/assets/posts/2018-11-05-zjctf-writeup/5be2d186bc66c.webp)
 
 
 
 一张张查看发现图片从左侧开始隐写了数据，在RGB通道1和3都能看到：
 
-![plane1.png](https://i.loli.net/2018/11/07/5be2d1868e7f4.png)
+![plane1.png](../src/assets/posts/2018-11-05-zjctf-writeup/5be2d1868e7f4.png)
 
 根据文件名和异常像素量判断：前面的三张分别隐写了文件名字符串，flag以同样地方式隐写在第四张图中。
 
@@ -329,9 +329,9 @@ Psss:主办方很坏的在内网提供了压缩包爆破工具，是个狠人.jp
 
 
 
-![file.png](https://i.loli.net/2018/11/05/5bdfe1fa9bafb.png)
+![file.png](../src/assets/posts/2018-11-05-zjctf-writeup/5bdfe1fa9bafb.png)
 
-![qr.png](https://i.loli.net/2018/11/05/5bdfe1fb25416.png)
+![qr.png](../src/assets/posts/2018-11-05-zjctf-writeup/5bdfe1fb25416.webp)
 
 
 
@@ -347,7 +347,7 @@ decode -X -P APIG peppa.mp3
 
 会在当前目录生成一个peppa.mp3.txt，得到base64编码后的flag，解码得到flag。
 
-![E57C2C63583D3656E0DBF3E4028016B4.png](https://i.loli.net/2018/11/05/5bdfe4b1905b7.png)
+![E57C2C63583D3656E0DBF3E4028016B4.png](../src/assets/posts/2018-11-05-zjctf-writeup/5bdfe4b1905b7.png)
 
 
 
@@ -384,7 +384,7 @@ decode -X -P APIG peppa.mp3
 从题名可以看出，本题考察盲注，跑了一波sql关键词发现一些被过滤（单引号也被过滤了，但双引号没有）
 以下是部分没被过滤的关键词
 
-![sql_keyword_not_baned.png](https://i.loli.net/2018/11/07/5be2c7edbf6f1.png)
+![sql_keyword_not_baned.png](../src/assets/posts/2018-11-05-zjctf-writeup/5be2c7edbf6f1.png)
 
 比赛时候poc是选择 < 来注入的，
 
@@ -500,7 +500,7 @@ if __name__ == '__main__':
 ```
 
 
-![B8F827C77B1EC12007091F8E500CB4F7.png](https://i.loli.net/2018/11/05/5be00e0e70109.png)
+![B8F827C77B1EC12007091F8E500CB4F7.png](../src/assets/posts/2018-11-05-zjctf-writeup/5be00e0e70109.webp)
 
 
 
@@ -576,7 +576,7 @@ if __name__ == '__main__':
 
 让我们POST一个东西，所以得先找到这玩意。查看网络请求，在返回的请求头中发现了一个flag值：
 
-![flaginheaders.png](https://i.loli.net/2018/11/05/5bdfbfdaf3908.png)
+![flaginheaders.png](../src/assets/posts/2018-11-05-zjctf-writeup/5bdfbfdaf3908.png)
 
 base64解码查看：
 

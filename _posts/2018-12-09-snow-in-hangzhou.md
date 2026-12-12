@@ -12,7 +12,7 @@ date: 2018-12-09
 
 
 
-![IMG_20181208_074250.jpg](https://i.loli.net/2018/12/09/5c0c8fdd3d14c.jpg)
+![IMG_20181208_074250.jpg](../src/assets/posts/2018-12-09-snow-in-hangzhou/5c0c8fdd3d14c.jpg)
 
 
 
@@ -20,7 +20,7 @@ date: 2018-12-09
 
 
 
-![IMG_20181209_073603.jpg](https://i.loli.net/2018/12/09/5c0c92cc38d1b.jpg)
+![IMG_20181209_073603.jpg](../src/assets/posts/2018-12-09-snow-in-hangzhou/5c0c92cc38d1b.jpg)
 
 
 
@@ -28,7 +28,7 @@ date: 2018-12-09
 
 
 
-![IMG_20181209_074405.jpg](https://i.loli.net/2018/12/09/5c0c937800255.jpg)
+![IMG_20181209_074405.jpg](../src/assets/posts/2018-12-09-snow-in-hangzhou/5c0c937800255.jpg)
 
 
 
@@ -36,7 +36,7 @@ date: 2018-12-09
 
 
 
-![IMG_20181209_073856.jpg](https://i.loli.net/2018/12/09/5c0c9425ac0c4.jpg)
+![IMG_20181209_073856.jpg](../src/assets/posts/2018-12-09-snow-in-hangzhou/5c0c9425ac0c4.jpg)
 
 
 

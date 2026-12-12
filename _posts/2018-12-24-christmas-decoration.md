@@ -12,7 +12,7 @@ date: 2018-12-24
 
 
 
-![avatar_christmas.png](https://i.loli.net/2018/12/24/5c2053d8a4968.png)
+![avatar_christmas.png](../src/assets/posts/2018-12-24-christmas-decoration/5c2053d8a4968.png)
 
 
 
@@ -40,7 +40,7 @@ date: 2018-12-24
 
 获取location.hash可以得到：
 
-![Snipaste_2018-12-24_11-20-10.png](https://i.loli.net/2018/12/24/5c20508415c50.png)
+![Snipaste_2018-12-24_11-20-10.png](../src/assets/posts/2018-12-24-christmas-decoration/5c20508415c50.webp)
 
 
 
@@ -74,7 +74,7 @@ setInterval(function () { window.location.hash = "Christmas"; }, 2000);
 
 
 
-![cache.png](https://i.loli.net/2018/12/24/5c2074fb82092.png)
+![cache.png](../src/assets/posts/2018-12-24-christmas-decoration/5c2074fb82092.png)
 
 
 
@@ -84,7 +84,7 @@ setInterval(function () { window.location.hash = "Christmas"; }, 2000);
 
 
 
-![index.gif](https://i.loli.net/2018/12/24/5c2052bc69a41.gif)
+![index.gif](../src/assets/posts/2018-12-24-christmas-decoration/5c2052bc69a41.webp)
 
 
 
