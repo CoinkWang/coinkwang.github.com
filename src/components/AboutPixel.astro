@@ -1,0 +1,77 @@
+---
+import type { AboutData, AboutInterest } from '../lib/about';
+
+export interface Props {
+  about: AboutData;
+}
+
+const { about } = Astro.props;
+const byKey = new Map<string, AboutInterest>(about.interests.map((item) => [item.key, item]));
+const orderedItems = about.pixel_order
+  .map((key) => byKey.get(key))
+  .filter((item): item is AboutInterest => Boolean(item));
+---
+<main class="page-content album" aria-label="Content">
+  <div class="album-wrap">
+    <h1 class="album-title">关于 Coink</h1>
+    <div class="album-grid">
+      {orderedItems.map((item) => {
+        const pic = `/assets/img/pixel/about-${item.key}.png`;
+        return (
+          <article class="shot" id={item.key} aria-labelledby={`${item.key}-title`}>
+            <div class="shot-camera">
+              <img class="shot-pic" src={pic} width="112" height="84" alt={item.alt} />
+              <h2 class="shot-title" id={`${item.key}-title`}>
+                {item.zh}{' '}
+                <span class="shot-title-en" lang="en">
+                  {item.en}
+                </span>
+              </h2>
+            </div>
+            <div class="shot-print">
+              {item.desc.map((line) => (
+                <p set:html={line} />
+              ))}
+              {item.list && (
+                <>
+                  <h3 class="print-subhead">{item.list_title}</h3>
+                  <ul class="print-list">
+                    {item.list.map((entry) => (
+                      <li>{entry}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {item.works && (
+                <>
+                  <h3 class="print-subhead">{item.works_title}</h3>
+                  <div class="print-frames">
+                    {item.works.map((work) => (
+                      <figure class="print-frame">
+                        <img
+                          src={work.pixel_cover ?? work.cover}
+                          alt={`${work.title} 封面`}
+                          width="112"
+                          height="158"
+                        />
+                        <figcaption>
+                          <a href={work.url}>{work.title}</a>（{work.year}）
+                        </figcaption>
+                      </figure>
+                    ))}
+                    {item.wip && (
+                      <figure class="print-frame print-frame--blank">
+                        <div class="print-blank" aria-hidden="true" />
+                        <figcaption>{item.wip}（WIP）</figcaption>
+                      </figure>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</main>

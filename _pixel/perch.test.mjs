@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createFlock } from '../assets/js/perch-flock.js';
-import { birds, gap, height } from '../assets/js/perch-birds.js';
+import { createFlock } from '../src/scripts/perch-flock.js';
+import { birds, gap, height } from '../src/scripts/perch-birds.js';
 
 function seeded(seed) {
   return () => {

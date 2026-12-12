@@ -1,0 +1,29 @@
+{
+  "name": "coinkwang-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test _pixel/*.test.mjs",
+    "verify": "node scripts/verify-build.mjs dist",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@waline/client": "3.16.0",
+    "astro": "^5.0.0",
+    "sass-embedded": "^1.80.0",
+    "unist-util-visit": "^5.0.0",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/hast": "^3.0.4",
+    "@types/node": "^26.6.11",
+    "typescript": "^5.7.0"
+  }
+}

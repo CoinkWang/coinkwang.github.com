@@ -1,0 +1,71 @@
+---
+import { siteConfig } from '../../site.config';
+import Comments from '../components/Comments.astro';
+import Toper from '../components/Toper.astro';
+import type { NormalizedPost } from '../lib/posts';
+import { buildHeadTitle, tagUrlPath } from '../lib/urls';
+import BaseLayout from './BaseLayout.astro';
+
+export interface Props {
+  post: NormalizedPost;
+}
+
+const { post } = Astro.props;
+const alertClass = post.alert?.type ? `alert alert-${post.alert.type}` : 'alert';
+const walineServer = siteConfig.waline.serverUrl.trim();
+const primaryAuthor = post.authors[0] || siteConfig.author.name;
+---
+<BaseLayout
+  title={buildHeadTitle({ pageTitle: post.title })}
+  ogTitle={post.title}
+  description={post.seoDescription}
+  canonicalUrl={post.canonicalUrl}
+  ogType="article"
+  publishedTime={post.dateIso}
+  authorName={primaryAuthor}
+  currentPath={post.urlPath}
+>
+  <article class="article">
+    <header>
+      <h3>{post.title}</h3>
+      {post.tags.map((tag) => (
+        <a href={tagUrlPath(tag)} style="margin-right: 3px;">
+          <span class="badge">{tag}</span>
+        </a>
+      ))}
+      {post.subtitle && <p>{post.subtitle}</p>}
+
+      <p class="article-meta">
+        <time datetime={post.dateIso}>{post.dateFormatted}</time>
+        {post.authors.length > 0 && (
+          <>
+            {' • '}
+            {post.authors.map((author, idx) => (
+              <>
+                <span>{author}</span>
+                {idx < post.authors.length - 1 ? ', ' : ''}
+              </>
+            ))}
+          </>
+        )}
+      </p>
+    </header>
+
+    <div>
+      {post.alert && <div class={alertClass}>{post.alert.content}</div>}
+      <slot />
+    </div>
+
+    <br />
+
+    {walineServer && <Comments serverUrl={walineServer} path={post.urlPath} />}
+
+    <Toper />
+
+    <a class="u-url" href={post.urlPath} hidden />
+  </article>
+
+  <script>
+    import '../scripts/footnotes.js';
+  </script>
+</BaseLayout>

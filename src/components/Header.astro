@@ -1,0 +1,46 @@
+---
+import { siteConfig } from '../../site.config';
+import PixelPerch from './PixelPerch.astro';
+
+export interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '' } = Astro.props;
+---
+<header class="site-header shadow shadow-hover">
+  <nav class="border split-nav">
+    <div class="nav-brand" style="max-width: 75%;">
+      <h4><a href="/">{siteConfig.title}</a></h4>
+    </div>
+    <div class="collapsible">
+      {siteConfig.headerPages.length > 0 && (
+        <>
+          <input id="collapsible1" type="checkbox" name="collapsible1" />
+          <button>
+            <label for="collapsible1">
+              <div class="bar1"></div>
+              <div class="bar2"></div>
+              <div class="bar3"></div>
+            </label>
+          </button>
+          <div class="collapsible-body">
+            <ul class="inline">
+              {siteConfig.headerPages.map((page) => (
+                <li>
+                  <a
+                    href={page.href}
+                    aria-current={currentPath === page.href ? 'page' : undefined}
+                  >
+                    {page.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </>
+      )}
+    </div>
+  </nav>
+  {siteConfig.themeStyle === 'pixel' && <PixelPerch />}
+</header>

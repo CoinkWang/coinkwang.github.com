@@ -1,0 +1,115 @@
+---
+import '@active-theme';
+import { siteConfig } from '../../site.config';
+import { feedCanonicalUrl } from '../lib/urls';
+
+export interface Props {
+  title: string;
+  description?: string;
+  canonicalUrl: string;
+  ogType?: 'website' | 'article';
+  ogTitle?: string;
+  publishedTime?: string;
+  authorName?: string;
+  relPrev?: string | null;
+  relNext?: string | null;
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  canonicalUrl,
+  ogType = 'website',
+  ogTitle = siteConfig.seoTitle,
+  publishedTime,
+  authorName,
+  relPrev = null,
+  relNext = null,
+} = Astro.props;
+
+const jsonLd =
+  ogType === 'article'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        author: {
+          '@type': 'Person',
+          name: authorName || siteConfig.author.name,
+        },
+        dateModified: publishedTime,
+        datePublished: publishedTime,
+        description,
+        headline: ogTitle,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+        url: canonicalUrl,
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        author: {
+          '@type': 'Person',
+          name: siteConfig.author.name,
+        },
+        description,
+        headline: ogTitle,
+        name: siteConfig.seoTitle,
+        url: canonicalUrl,
+      };
+
+const themeStyle = siteConfig.themeStyle;
+---
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+  <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+  <link rel="mask-icon" href="/assets/favicon/safari-pinned-tab.svg" color="#5bbad5" />
+  <meta name="msapplication-TileColor" content="#da532c" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>{title}</title>
+  <meta property="og:title" content={ogTitle} />
+  {authorName && <meta name="author" content={authorName} />}
+  <meta property="og:locale" content="en_US" />
+  <meta name="description" content={description} />
+  <meta property="og:description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:site_name" content={siteConfig.seoTitle} />
+  <meta property="og:type" content={ogType} />
+  {ogType === 'article' && publishedTime && (
+    <meta property="article:published_time" content={publishedTime} />
+  )}
+  {relPrev && <link rel="prev" href={relPrev} />}
+  {relNext && <link rel="next" href={relNext} />}
+  <meta name="twitter:card" content="summary" />
+  <meta property="twitter:title" content={ogTitle} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  {themeStyle === 'pixel' && (
+    <>
+      {import.meta.env.PROD && (
+        <link
+          rel="preload"
+          href="/assets/fonts/ark-pixel/ark-pixel-subset.woff2"
+          as="font"
+          type="font/woff2"
+          crossorigin
+        />
+      )}
+      <link rel="stylesheet" href="/assets/fonts/pixel.css" />
+      <meta name="theme-color" content="#0c1714" />
+    </>
+  )}
+  {themeStyle === 'glance' && <link rel="stylesheet" href="/assets/css/fonts.css" />}
+  <link
+    type="application/atom+xml"
+    rel="alternate"
+    href={feedCanonicalUrl()}
+    title={siteConfig.title}
+  />
+</head>

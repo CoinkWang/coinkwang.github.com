@@ -1,0 +1,48 @@
+---
+import type { NormalizedPost } from '../lib/posts';
+import { pageUrlPath } from '../lib/urls';
+import PostCard from './PostCard.astro';
+
+export interface Props {
+  posts: NormalizedPost[];
+  currentPage: number;
+  totalPages: number;
+}
+
+const { posts, currentPage, totalPages } = Astro.props;
+
+// Group posts into sequential year runs (matching Liquid current_year != post_year)
+const groups: Array<{ year: string; posts: NormalizedPost[] }> = [];
+for (const post of posts) {
+  const last = groups[groups.length - 1];
+  if (!last || last.year !== post.year) {
+    groups.push({ year: post.year, posts: [post] });
+  } else {
+    last.posts.push(post);
+  }
+}
+
+const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
+---
+<div class="home">
+  {groups.map((group) => (
+    <>
+      <h2 class="year-heading">{group.year}</h2>
+      {group.posts.map((post) => (
+        <PostCard post={post} />
+      ))}
+    </>
+  ))}
+
+  {totalPages > 1 && (
+    <div class="pagination">
+      {pageNumbers.map((page) =>
+        page === currentPage ? (
+          <span class="current-page">{page}</span>
+        ) : (
+          <a href={pageUrlPath(page)}>{page}</a>
+        ),
+      )}
+    </div>
+  )}
+</div>

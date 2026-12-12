@@ -1,0 +1,66 @@
+---
+import { siteConfig } from '../../site.config';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildHeadTitle, standaloneCanonicalUrl, standaloneUrlPath } from '../lib/urls';
+
+interface FriendLink {
+  name: string;
+  link: string;
+  popover: string;
+}
+
+const friendLinks: FriendLink[] = [
+  {
+    name: 'Broncotc',
+    link: 'https://blog.broncotc.net/',
+    popover: 'Broncotc',
+  },
+  {
+    name: 'Coxxs - Σ(´∀｀；)',
+    link: 'https://dev.moe/',
+    popover: 'Coxxs',
+  },
+  {
+    name: 'Denny Dai',
+    link: 'https://daihan.me/',
+    popover: 'Dxxxxxxxxxxx',
+  },
+  {
+    name: 'Rui0',
+    link: 'http://rui0.cn',
+    popover: '又名侦探911',
+  },
+  {
+    name: '⑨BIE',
+    link: 'https://9bie.org/',
+    popover: '黑IE害怕别人解释他的名字...',
+  },
+];
+---
+<BaseLayout
+  title={buildHeadTitle({ pageTitle: 'Friends' })}
+  ogTitle="Friends"
+  description={siteConfig.description}
+  canonicalUrl={standaloneCanonicalUrl('links')}
+  currentPath={standaloneUrlPath('links')}
+>
+  <article>
+    <header>
+      <h2>Friends</h2>
+    </header>
+
+    <div>
+      <p>Here are my friends&apos; websites!</p>
+    </div>
+
+    <div class="friend-links-container">
+      {friendLinks.map((item) => (
+        <div class="friend-links">
+          <a class="clean-link" href={item.link} target="_blank">
+            <button popover-top={item.popover}>{item.name}</button>
+          </a>
+        </div>
+      ))}
+    </div>
+  </article>
+</BaseLayout>

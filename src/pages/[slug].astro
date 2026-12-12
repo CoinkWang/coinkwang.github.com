@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import PostLayout from '../layouts/PostLayout.astro';
+import { getAllPosts, type NormalizedPost } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: NormalizedPost;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post.entry);
+---
+<PostLayout post={post}>
+  <Content />
+</PostLayout>

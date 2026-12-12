@@ -1,9 +1,4 @@
-_site
-.sass-cache
-.jekyll-metadata
 .DS_Store
-.ruby-version
-.jekyll-cache
 .writing-notes/
 .obsidian/
 
@@ -16,3 +11,8 @@ Claude outputs/
 
 # Python bytecode from the _pixel/ scripts
 __pycache__/
+
+# Astro / Node
+node_modules/
+dist/
+.astro/

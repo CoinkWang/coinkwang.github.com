@@ -1,0 +1,19 @@
+---
+import type { PostTag } from '../../site.config';
+import { getPostsByTag } from '../lib/posts';
+import PostCard from './PostCard.astro';
+
+export interface Props {
+  tag: PostTag;
+  title: string;
+}
+
+const { tag, title } = Astro.props;
+const posts = await getPostsByTag(tag);
+---
+<div class="tag">
+  <h3 class="page-heading">{title}</h3>
+  {posts.map((post) => (
+    <PostCard post={post} />
+  ))}
+</div>

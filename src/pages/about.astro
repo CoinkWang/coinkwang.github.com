@@ -1,0 +1,16 @@
+---
+import { siteConfig } from '../../site.config';
+import AboutLayout from '../layouts/AboutLayout.astro';
+import { loadAboutData } from '../lib/about';
+import { buildHeadTitle, standaloneCanonicalUrl, standaloneUrlPath } from '../lib/urls';
+
+const about = loadAboutData();
+---
+<AboutLayout
+  about={about}
+  title={buildHeadTitle({ pageTitle: 'About' })}
+  ogTitle="About"
+  description={siteConfig.description}
+  canonicalUrl={standaloneCanonicalUrl('about')}
+  currentPath={standaloneUrlPath('about')}
+/>

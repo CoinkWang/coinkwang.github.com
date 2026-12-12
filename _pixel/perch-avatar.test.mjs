@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { birdFor, birdSvg } from '../assets/js/perch-avatar.js';
-import { birds } from '../assets/js/perch-birds.js';
+import { birdFor, birdSvg } from '../src/scripts/perch-avatar.js';
+import { birds } from '../src/scripts/perch-birds.js';
 
 test('a name always gets the same bird', () => {
   for (const name of ['沉风', 'Tilnel', '25时01分', '']) {

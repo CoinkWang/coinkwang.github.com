@@ -1,8 +1,7 @@
-# Builds and deploys the site to GitHub Pages (Settings → Pages → Source:
-# GitHub Actions). Same build as the classic branch deploy (the github-pages
-# gem, safe mode), plus one step: the pixel font is cut down to the characters
-# the built site uses (_pixel/subset_font.py), so pages load ~80 KB of font
-# instead of ~540 KB. The subset only exists in the deployed artifact.
+# Builds and deploys the Astro static site to GitHub Pages (Settings → Pages →
+# Source: GitHub Actions), subsets the pixel font to the characters the built
+# site uses (_pixel/subset_font.py), and runs the release-gate verifier
+# (scripts/verify-build.mjs) before uploading the artifact.
 name: Deploy to GitHub Pages
 
 on:
@@ -28,11 +27,21 @@ jobs:
 
       - uses: actions/configure-pages@v6
 
-      - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
         with:
-          source: ./
-          destination: ./_site
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Build with Astro
+        run: pnpm build
 
       - uses: actions/setup-python@v7
         with:
@@ -40,12 +49,15 @@ jobs:
 
       - name: Subset the pixel font
         run: |
-          # the Jekyll step runs in a container and leaves _site owned by root
-          sudo chown -R "$(id -u):$(id -g)" _site
           pip install --disable-pip-version-check fonttools==4.66.1 brotli==1.2.0
-          python _pixel/subset_font.py _site
+          python _pixel/subset_font.py dist
+
+      - name: Verify build output
+        run: node scripts/verify-build.mjs dist --require-subset
 
       - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./dist
 
   deploy:
     needs: build

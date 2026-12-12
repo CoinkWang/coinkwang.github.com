@@ -1,0 +1,22 @@
+---
+import { siteConfig } from '../../site.config';
+import HomeFeed from '../components/HomeFeed.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllPosts } from '../lib/posts';
+import { buildHeadTitle, pageCanonicalUrl } from '../lib/urls';
+
+const allPosts = await getAllPosts();
+const pageSize = siteConfig.paginate;
+const totalPages = Math.max(1, Math.ceil(allPosts.length / pageSize));
+const posts = allPosts.slice(0, pageSize);
+---
+<BaseLayout
+  title={buildHeadTitle()}
+  ogTitle={siteConfig.seoTitle}
+  description={siteConfig.description}
+  canonicalUrl={pageCanonicalUrl(1)}
+  relNext={totalPages > 1 ? pageCanonicalUrl(2) : null}
+  currentPath="/"
+>
+  <HomeFeed posts={posts} currentPage={1} totalPages={totalPages} />
+</BaseLayout>

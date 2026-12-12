@@ -1,0 +1,32 @@
+---
+import { siteConfig } from '../../site.config';
+import type { NormalizedPost } from '../lib/posts';
+import { tagUrlPath } from '../lib/urls';
+
+export interface Props {
+  post: NormalizedPost;
+}
+
+const { post } = Astro.props;
+---
+<div class="post-link">
+  <div class="post-link-header">
+    <a href={post.urlPath} class="clean-link post-link-title">
+      {post.title}
+    </a>
+    <span class="post-meta-list">
+      {post.tags.map((tag) => (
+        <span class="badge post-badge">
+          <a href={tagUrlPath(tag)} class="clean-link">
+            {tag}
+          </a>
+        </span>
+      ))}
+      <span class="badge post-badge">{post.dateFormatted}</span>
+    </span>
+  </div>
+  <a href={post.urlPath} class="clean-link post-link-body">
+    {siteConfig.showSubtitle && <div class="post-subtitle">{post.subtitle ?? ''}</div>}
+    <div class="post-preview">{post.preview}</div>
+  </a>
+</div>

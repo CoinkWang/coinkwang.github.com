@@ -1,0 +1,51 @@
+---
+import '@waline/client/style';
+
+export interface Props {
+  serverUrl: string;
+  path: string;
+}
+
+const { serverUrl, path } = Astro.props;
+---
+<div id="waline" data-server-url={serverUrl} data-waline-path={path}></div>
+
+<script>
+  import { init } from '@waline/client';
+  import { perchAvatars } from '../scripts/perch-avatar.js';
+
+  const el = document.getElementById('waline');
+  if (el) {
+    const serverURL = el.dataset.serverUrl;
+    const path = el.dataset.walinePath;
+
+    if (serverURL && path) {
+      // Register capture-phase avatar error fallback before Waline mounts
+      perchAvatars(el);
+
+      init({
+        el: '#waline',
+        serverURL,
+        path,
+        lang: 'zh-CN',
+        dark: false,
+        login: 'enable',
+        meta: ['nick', 'mail', 'link'],
+        requiredMeta: ['nick'],
+        locale: {
+          nickError: '请填写昵称',
+          sofa: '这篇文章暂时还没有留言。',
+          placeholder: '',
+        },
+        emoji: false,
+        search: false,
+        imageUploader: false,
+        reaction: false,
+        pageview: false,
+        comment: false,
+        noCopyright: true,
+        noRss: true,
+      });
+    }
+  }
+</script>

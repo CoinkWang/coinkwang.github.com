@@ -1,0 +1,55 @@
+---
+import type { AboutData } from '../lib/about';
+
+export interface Props {
+  about: AboutData;
+}
+
+const { about } = Astro.props;
+const sortedItems = [...about.interests].sort((a, b) => a.order - b.order);
+---
+<main class="page-content" aria-label="Content">
+  <section class="about-section" id="makes">
+    <div class="about-grid">
+      {sortedItems.map((item) => (
+        <div class="about-item">
+          <div class="about-icon">{item.icon}</div>
+          <div class="about-label">{item.zh}</div>
+          <div class="about-label">{item.en}</div>
+          {item.desc.map((line) => (
+            <p class="about-desc" set:html={line} />
+          ))}
+          {item.list && (
+            <details class="about-badges-collapsible">
+              <summary class="about-badges-toggle">{item.list_title}</summary>
+              <div class="about-badges">
+                {item.list.map((entry) => (
+                  <span class="badge secondary">{entry}</span>
+                ))}
+              </div>
+            </details>
+          )}
+          {item.works && (
+            <details class="about-badges-collapsible">
+              <summary class="about-badges-toggle">{item.works_title}</summary>
+              <div style="text-align: center;">
+                {item.works.map((work) => (
+                  <>
+                    <img
+                      src={work.cover}
+                      width="200"
+                      style="display: block; max-width: 100%; border-radius: 8px; margin: 0 auto 0.5rem auto;"
+                    />
+                    <a href={work.url}>{work.title}</a>（{work.year}）
+                    <br />
+                  </>
+                ))}
+                {item.wip && `${item.wip}（WIP）`}
+              </div>
+            </details>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+</main>

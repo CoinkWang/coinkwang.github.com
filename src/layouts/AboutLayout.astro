@@ -1,0 +1,26 @@
+---
+import { siteConfig } from '../../site.config';
+import AboutGrid from '../components/AboutGrid.astro';
+import AboutPixel from '../components/AboutPixel.astro';
+import Footer from '../components/Footer.astro';
+import Head, { type Props as HeadProps } from '../components/Head.astro';
+import Header from '../components/Header.astro';
+import type { AboutData } from '../lib/about';
+
+export interface Props extends HeadProps {
+  about: AboutData;
+  currentPath?: string;
+  lang?: string;
+}
+
+const { about, currentPath = '/about.html', lang = siteConfig.lang, ...headProps } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang={lang}>
+  <Head {...headProps} />
+  <body>
+    <Header currentPath={currentPath} />
+    {siteConfig.themeStyle === 'pixel' ? <AboutPixel about={about} /> : <AboutGrid about={about} />}
+    <Footer />
+  </body>
+</html>

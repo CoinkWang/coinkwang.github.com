@@ -1,0 +1,15 @@
+---
+import { siteConfig } from '../../site.config';
+import TagPage from '../components/TagPage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildHeadTitle, standaloneCanonicalUrl, standaloneUrlPath } from '../lib/urls';
+---
+<BaseLayout
+  title={buildHeadTitle({ pageTitle: '#poem' })}
+  ogTitle="#poem"
+  description={siteConfig.description}
+  canonicalUrl={standaloneCanonicalUrl('poem')}
+  currentPath={standaloneUrlPath('poem')}
+>
+  <TagPage tag="poem" title="#poem" />
+</BaseLayout>
