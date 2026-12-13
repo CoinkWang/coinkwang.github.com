@@ -76,7 +76,11 @@
 
     refs.forEach(function (sup, idx) {
       var num = idx + 1;
-      var fnId = sup.id.replace(/^fnref:/, 'fn:').replace(/:\d+$/, '');
+      var rawId = sup.id.replace(/^fnref:/, '');
+      var fnId = 'fn:' + rawId;
+      if (!Object.prototype.hasOwnProperty.call(contentMap, fnId)) {
+        fnId = 'fn:' + rawId.replace(/:\d+$/, '');
+      }
       var content = contentMap[fnId] || '';
 
       // Force the visible label to the running index, so the badge/sidenote
