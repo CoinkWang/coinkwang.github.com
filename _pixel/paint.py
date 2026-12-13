@@ -1,9 +1,8 @@
-"""Tiny 4-tone pixel painter for the `pixel` theme.
+"""Tiny pixel painter for the `pixel` theme's 112x84 album scenes.
 
-Tones are luminance steps: 0 = darkest ink, 3 = lightest screen. Fractional
-tones are ordered-dithered with a 4x4 Bayer matrix, the way the pocket camera
-renders a gradient. Palettes are applied later (CSS / canvas), so every
-picture follows the visitor's hour.
+Colours are hex strings or RGB tuples; `Mix(c0, c1, t)` ordered-dithers
+between two colours with a 4x4 Bayer matrix, keeping the handmade retro
+texture without smooth anti-aliased gradients.
 """
 import math
 import struct
@@ -11,27 +10,47 @@ import zlib
 
 BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 
+_RGB_CACHE = {}
 
-def dither(v, x, y):
+
+def hexrgb(h):
+    rgb = _RGB_CACHE.get(h)
+    if rgb is None:
+        s = h.lstrip("#")
+        rgb = tuple(int(s[i:i + 2], 16) for i in (0, 2, 4))
+        _RGB_CACHE[h] = rgb
+    return rgb
+
+
+class Mix:
+    """Ordered Bayer dither between `c0` (t=0) and `c1` (t=1)."""
+    __slots__ = ("c0", "c1", "t")
+
+    def __init__(self, c0, c1, t):
+        self.c0 = c0 if isinstance(c0, tuple) else hexrgb(c0)
+        self.c1 = c1 if isinstance(c1, tuple) else hexrgb(c1)
+        self.t = max(0.0, min(1.0, float(t)))
+
+
+def resolve(v, x, y):
     if v is None:
         return None
-    if isinstance(v, int):
-        return v
-    base = int(math.floor(v))
-    frac = v - base
-    bump = 1 if BAYER[y % 4][x % 4] < round(frac * 16) else 0
-    return max(0, min(3, base + bump))
+    if isinstance(v, Mix):
+        return v.c1 if BAYER[y % 4][x % 4] < round(v.t * 16) else v.c0
+    if isinstance(v, str):
+        return hexrgb(v)
+    return v
 
 
 class Canvas:
-    def __init__(self, w, h, fill=3):
+    def __init__(self, w, h, fill="#000000"):
         self.w, self.h = w, h
-        self.px = [[dither(fill, x, y) for x in range(w)] for y in range(h)]
+        self.px = [[resolve(fill, x, y) for x in range(w)] for y in range(h)]
 
     def put(self, x, y, v):
         x, y = int(x), int(y)
         if 0 <= x < self.w and 0 <= y < self.h and v is not None:
-            self.px[y][x] = dither(v, x, y)
+            self.px[y][x] = resolve(v, x, y)
 
     def get(self, x, y):
         if 0 <= x < self.w and 0 <= y < self.h:
@@ -98,37 +117,44 @@ class Canvas:
                 err += dx
                 y0 += sy
 
-    def vgrad(self, y0, y1, v0, v1, x0=0, x1=None):
+    def vgrad(self, y0, y1, c0, c1=None, x0=0, x1=None):
+        """Vertical Bayer-dithered gradient. Pass two colours (c0, c1) or a
+        list of >=2 colour stops as c0."""
+        if isinstance(c0, (list, tuple)) and not (len(c0) == 3 and isinstance(c0[0], int)):
+            stops = list(c0)
+        else:
+            stops = [c0, c1]
         x1 = self.w if x1 is None else x1
+        n = len(stops) - 1
+        span = max(1, (y1 - y0 - 1))
         for y in range(int(y0), int(y1)):
-            t = (y - y0) / max(1, (y1 - y0 - 1))
+            u = (y - y0) / span * n
+            i = min(n - 1, int(u))
+            m = Mix(stops[i], stops[i + 1], u - i)
             for x in range(int(x0), int(x1)):
-                self.put(x, y, v0 + (v1 - v0) * t)
+                self.put(x, y, m)
 
-    def radial(self, cx, cy, r, v_in, v_out, ry=None):
+    def radial(self, cx, cy, r, c_in, c_out, ry=None):
         ry = ry or r
         for y in range(int(cy - ry), int(cy + ry) + 1):
             for x in range(int(cx - r), int(cx + r) + 1):
                 d = math.hypot((x + 0.5 - cx) / r, (y + 0.5 - cy) / ry)
                 if d <= 1:
-                    self.put(x, y, v_in + (v_out - v_in) * d)
+                    self.put(x, y, Mix(c_in, c_out, d))
 
-    def sprite(self, x, y, rows, flip=False, remap=None):
+    def sprite(self, x, y, rows, palette, flip=False):
         for j, row in enumerate(rows):
             if flip:
                 row = row[::-1]
             for i, ch in enumerate(row):
-                if ch in "0123":
-                    v = int(ch)
-                    if remap:
-                        v = remap.get(v, v)
-                    self.put(x + i, y + j, v)
+                if ch in palette:
+                    self.put(x + i, y + j, palette[ch])
 
     def ridge(self, x0, x1, base, amp, seed, v, step=3):
         """A bumpy silhouette (tree line, hills) from `base` down to the bottom."""
         h = []
         s = seed
-        for x in range(x0, x1):
+        for _ in range(x0, x1):
             s = (s * 1103515245 + 12345) & 0x7FFFFFFF
             h.append(s % 1000 / 1000.0)
         # smooth into clumps
@@ -141,29 +167,20 @@ class Canvas:
             for y in range(top, self.h):
                 self.put(x, y, v)
 
-    def pack(self):
-        """2 bits per pixel, row-major, base64 — decoded by pixel-album.js."""
-        import base64
-        flat = [v for row in self.px for v in row]
-        out = bytearray()
-        for i in range(0, len(flat), 4):
-            b = 0
-            for k in range(4):
-                b = (b << 2) | (flat[i + k] if i + k < len(flat) else 0)
-            out.append(b)
-        return base64.b64encode(bytes(out)).decode()
 
-
-def write_png(path, canvas, palette, scale=1):
+def write_png(path, canvas, palette=None, scale=1):
     w, h = canvas.w * scale, canvas.h * scale
     raw = bytearray()
     for y in range(h):
         raw.append(0)
         for x in range(w):
-            raw.extend(palette[canvas.px[y // scale][x // scale]])
+            px = canvas.px[y // scale][x // scale]
+            raw.extend(palette[px] if palette is not None else px)
+
     def chunk(t, d):
         c = struct.pack(">I", len(d)) + t + d
         return c + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+
     png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
     png += chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b"")
     with open(path, "wb") as f:
@@ -177,15 +194,12 @@ def write_png_rgba(path, w, h, pixels):
         raw.append(0)
         for px in row:
             raw.extend(px)
+
     def chunk(t, d):
         c = struct.pack(">I", len(d)) + t + d
         return c + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+
     png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
     png += chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b"")
     with open(path, "wb") as f:
         f.write(png)
-
-
-def hexrgb(h):
-    h = h.lstrip("#")
-    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))

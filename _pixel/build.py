@@ -3,7 +3,7 @@
     python3 _pixel/build.py
 
 Writes
-  public/assets/img/pixel/about-<key>.png   the eight album pictures, 112 x 84, screen tones
+  public/assets/img/pixel/about-<key>.png   the eight album pictures, 112 x 84, full colour
   public/assets/img/pixel/perch.png         the birds on the header wire, in their own colours
   public/assets/img/pixel/perch.svg         the same pixels as vector shapes, for the header
   src/scripts/perch-birds.js                individual birds and row bounds for random packing
@@ -29,8 +29,7 @@ import wire
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-# Screen and paper tones, as in src/styles/pixel/_tokens.scss
-SCREEN_TONES = ["#0c1714", "#1f3a33", "#4f8f7a", "#a8e3c7"]
+# Paper tones, as in src/styles/pixel/_tokens.scss
 PRINT_TONES = ["#151816", "#4f544f", "#a9ada7"]
 PAPER = "#d6d9d3"
 
@@ -42,7 +41,7 @@ def build_pictures():
     for name, fn in SCENES:
         path = os.path.join(ROOT, "public", "assets", "img", "pixel", "about-%s.png" % name)
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        write_png(path, fn(), [hexrgb(h) for h in SCREEN_TONES])
+        write_png(path, fn())
         out.append(path)
     return out
 

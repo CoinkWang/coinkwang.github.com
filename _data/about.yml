@@ -87,7 +87,7 @@ interests:
     icon: 🏃
     zh: 健身
     en: Fitness
-    alt: 公路边停着一辆挂着前包的小轮折叠自行车，天上飞过一只羽毛球
+    alt: 公路边停着一辆挂着前包的白色小轮折叠自行车，天上飞过一只羽毛球
     desc:
       - 为了维持体检报告不吓死个人，我会做一些力量训练，打羽毛球，以及骑折叠车乱晃
 
@@ -118,7 +118,7 @@ interests:
     icon: 💻
     zh: 编码
     en: Engineering
-    alt: 深夜的桌上，打开的 MacBook 屏幕里是 Claude 的对话界面，Claude Code 的小螃蟹趴在屏幕后面探出头，旁边一杯印着 java 的咖啡在冒热气
+    alt: 深夜的桌上，打开的 MacBook 屏幕里是 Claude 的对话界面，旁边一只墨绿色的马克杯在冒热气
     desc:
       - 负责给大模型写的代码喝彩以及擦屁股
 

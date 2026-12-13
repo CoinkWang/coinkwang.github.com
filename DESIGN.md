@@ -129,7 +129,7 @@ This file documents the `pixel` theme (`theme_style: pixel` in `_config.yml`), t
 
 The whole blog is a four-tone handheld camera with a thermal printer built in, lit for the dark. Navigation, lists, the About album and every bit of chrome live on the LCD: four tones of one deep teal hue fill every region edge to edge, a dark ground with bright lit ink, with no off-palette greys and no white page underneath. Reading happens on paper. A post body, an About entry and a footnote popup are thermal strips: pale grey paper, near-black print, and a toothed tear along the bottom edge. There is one palette; the screen does not change with the hour.
 
-The density is low and handmade. One bitmap face at two sizes carries the interface; a legible system sans carries the prose. Everything snaps to a 4px unit and a 2px "LCD pixel". Nothing rounds, blurs or glows. Selection is reverse video, with a small triangle cursor sprite on menu-like rows. All pictures (the eight About scenes, the book cover, the magpie, the birds on the header wire, the bird-track divider, the tag ends) are drawn in code by `_pixel/` (`python3 _pixel/build.py`): the scenes are exported in the four screen tones, the wire birds in their own plumage, the cover in the three print inks, and sprites are masks painted by the theme tokens, so the art always uses the same tones as the surface it sits on.
+The density is low and handmade. One bitmap face at two sizes carries the interface; a legible system sans carries the prose. Everything snaps to a 4px unit and a 2px "LCD pixel". Nothing rounds, blurs or glows. Selection is reverse video, with a small triangle cursor sprite on menu-like rows. All pictures (the eight About scenes, the book cover, the magpie, the birds on the header wire, the bird-track divider, the tag ends) are drawn in code by `_pixel/` (`python3 _pixel/build.py`): the About scenes and the wire birds wear their own curated pixel palettes, the cover is printed in the three print inks, and sprites are masks painted by the theme tokens, so chrome art always uses the same tones as the surface it sits on.
 
 Birds are the recurring signature: a magpie is the brand mark and ends every printed post, real, nameable species sit on the header rule as on a wire (a night heron, spotted dove, light-vented bulbul, hoopoe, kingfisher, red-whiskered bulbul, blackbird, tree sparrow, oriental magpie-robin, long-tailed shrike, Swinhoe's white-eye, barn swallow, white wagtail and red-billed blue-magpie; shuffled afresh on every page load with independently randomized left/right facing, with all 14 species equally frequent (each appears once per round, including the blue-magpie) and no identical neighbours, including across rounds; standing shoulder to shoulder with at least 3 clear pixels per row so tails tuck under the next bird), and bird tracks make up the horizontal rule.
 
@@ -160,7 +160,7 @@ Thermal paper is used for post bodies, About prints, footnote popups and the Wal
 - **Ghost Print** (`print-faint`): link underlines on paper, inline code backgrounds, table dotted rules.
 
 ### Named Rules
-**The Four Tones Rule.** A screen region uses only ground, ink, shade and mid, and a strip uses only paper, print, print-soft and print-faint. No other neutral, tint or accent gets added; art is drawn in the same four tones. The one exception is the birds on the header wire: each wears its own plumage colours, a small fixed palette per species in `_pixel/wire.py`, because the birds are what the blog is about and four tones cannot tell a kingfisher from a bulbul. Nothing else borrows those colours.
+**The Four Tones Rule.** A screen region uses only ground, ink, shade and mid, and a strip uses only paper, print, print-soft and print-faint. No other neutral, tint or accent gets added to chrome or text. The two colour exceptions are the birds on the header wire (`_pixel/wire.py`, each wearing its own species plumage) and the eight About album pictures (`_pixel/scenes.py`, drawn in natural, muted pixel palettes matching the birds' restraint so the photographs read in true colour rather than glowing green monochrome). Nothing in text or chrome borrows those colours.
 
 **The Mid Never Speaks Rule.** Mid is too close to ground to carry text (1.5:1). Use it for underlines, separators, frames and disabled states only. Readable secondary text uses shade (4.8:1 on ground); ink on ground is 12.6:1. Print-faint follows the same rule on paper (1.6:1); print-soft carries secondary print text (5.4:1).
 
@@ -246,12 +246,12 @@ Superscript numbers are drawn as small reversed print-black chips on the strip, 
 - **Do** keep spacing on the 4px scale and frames and rules at 2px.
 - **Do** show hover, current and selected states as reverse video, adding the triangle cursor on menu-like rows.
 - **Do** put long-form reading on a paper strip with the toothed edge, in the system sans.
-- **Do** draw new pictures and sprites in `_pixel/` and regenerate them: pictures in the four screen tones, sprites as one-tone masks, each pixel landing on whole device pixels.
+- **Do** draw new pictures and sprites in `_pixel/` and regenerate them: About scenes and wire birds in muted, cohesive pixel palettes, sprites as one-tone masks, each pixel landing on whole device pixels.
 - **Do** honour reduced motion, and give every script-driven view a no-script fallback.
 
 ### Don't:
 - **Don't** round corners, blur, glow, or add offset or soft shadows.
-- **Don't** add a fifth tone, an off-palette grey or a brand accent to a screen region (the wire birds' own plumage is the only exception, and it never spreads to text, chrome or other art).
+- **Don't** add a fifth tone, an off-palette grey or a brand accent to chrome or text in a screen region (the wire birds and About album pictures are the only full-colour pixel art, and their colours never spread to text or chrome).
 - **Don't** set text in mid or print-faint.
 - **Don't** set the pixel face at sizes other than 12 or 24px, bold it, track it, or use it for paragraph prose.
 - **Don't** use a white page with black-bordered dialog boxes, the Press Start 2P face, or an RPG stat-sheet look (the NES.css default this world rejects).
