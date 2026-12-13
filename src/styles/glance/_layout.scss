@@ -123,15 +123,59 @@
 }
 
 /**
+ * Tag bar
+ */
+.tag-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #eee;
+}
+
+.tag-bar-item {
+  font-size: 0.9rem;
+
+  &[aria-current="page"] {
+    font-weight: 700;
+    color: $text-color;
+  }
+}
+
+.tag-bar-count {
+  opacity: 0.6;
+}
+
+/**
  * Button to page top
  */
 .to-top-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
   padding: .6em 1em;
   background: #fff;
   position: fixed;
   right: 1.5rem;
   bottom: 1.5rem;
   z-index: 1;
+
+  &.is-visible { display: inline-flex; }
+  &::before { content: "^"; }
+}
+
+/**
+ * 404 page
+ */
+.not-found {
+  margin: 2rem auto;
+  max-width: 600px;
+  text-align: center;
+}
+
+.not-found-actions {
+  margin-top: 1.5rem;
 }
 
 /**

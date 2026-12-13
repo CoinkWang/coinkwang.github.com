@@ -3,7 +3,52 @@
 // =============================================================================
 
 // -----------------------------------------------------------------------------
-// Home — an album index grouped by year; the row under the cursor reverses
+// Tag bar — camera mode dial at the top of home & tag indexes
+// -----------------------------------------------------------------------------
+.tag-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $s-1 $s-2;
+  margin: 0 0 $s-6 0;
+  padding: 0 0 $s-4 0;
+  @include dotted-rule(var(--mid));
+}
+
+.tag-bar-item {
+  @include pixel-type(12px);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: $s-1;
+  min-height: 32px;
+  padding: 0 $s-2 0 ($s-5 + $px);
+  color: var(--ink);
+  text-decoration: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: $s-1 + $px;
+    top: 50%;
+    margin-top: -7px;
+    @include sprite($px-cursor, $px-cursor-w, $px-cursor-h, 2);
+    visibility: hidden;
+  }
+
+  .tag-bar-count { color: var(--shade); }
+
+  &:hover,
+  &[aria-current="page"] {
+    background: var(--ink);
+    color: var(--ground);
+    &::before { visibility: visible; }
+    .tag-bar-count { color: var(--ground); }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Home — an album index grouped by year; the header bar under the cursor reverses
 // -----------------------------------------------------------------------------
 .year-heading {
   @include pixel-type(24px);
@@ -40,7 +85,7 @@
     content: "";
     position: absolute;
     left: $s-3;
-    top: $s-4 + 9px;
+    top: $s-4 + $s-1 + 9px;
     @include sprite($px-cursor, $px-cursor-w, $px-cursor-h, 2);
     visibility: hidden;
   }
@@ -49,15 +94,19 @@
 
   &:hover,
   &:focus-within {
-    background: var(--ink);
-    color: var(--ground);
     &::before { visibility: visible; }
-    .post-subtitle, .post-preview, .post-meta-list { color: var(--ground); }
-    a:hover { background: transparent; color: var(--ground); }
+    .post-preview { color: var(--ink); }
 
-    // on the lit row the tags turn dark
-    .badge { background: var(--ground); color: var(--ink); }
-    .badge:has(a):hover { background: var(--shade); color: var(--ground); }
+    .post-link-header {
+      background: var(--ink);
+      color: var(--ground);
+      .post-meta-list { color: var(--ground); }
+      a:hover { background: transparent; color: var(--ground); }
+
+      // on the lit header bar the tags turn dark
+      .badge { background: var(--ground); color: var(--ink); }
+      .badge:has(a):hover { background: var(--shade); color: var(--ground); }
+    }
   }
 }
 
@@ -67,6 +116,8 @@
   justify-content: space-between;
   gap: $s-2 $s-4;
   flex-wrap: wrap;
+  margin: 0 (-$s-2);
+  padding: $s-1 $s-2;
 }
 
 .post-link-title {
@@ -256,6 +307,10 @@ article.article {
 
     img {
       display: block;
+      max-width: 100%;
+      max-height: 500px;
+      width: auto;
+      height: auto;
       margin: $s-6 auto;
     }
 
@@ -279,6 +334,15 @@ article.article {
       line-height: 1.7;
       background: var(--print);
       color: var(--paper);
+      scrollbar-color: var(--print-soft) var(--print);
+
+      &::-webkit-scrollbar { width: 12px; height: 12px; }
+      &::-webkit-scrollbar-track { background: var(--print); }
+      &::-webkit-scrollbar-thumb {
+        background: var(--print-soft);
+        border: 4px solid var(--print);
+      }
+      &::-webkit-scrollbar-thumb:hover { background: var(--paper); }
 
       code { padding: 0; background: transparent; color: inherit; font-size: inherit; }
     }
@@ -289,6 +353,17 @@ article.article {
     }
 
     hr { background: var(--print-soft); }
+  }
+
+  // Poems — a narrower thermal strip with tighter verse line rhythm
+  &.article--poem {
+    max-width: 520px;
+
+    > div:first-of-type {
+      line-height: 1.85;
+
+      p { margin: 0 0 0.55em 0; }
+    }
   }
 }
 
@@ -373,24 +448,23 @@ article > header h2 { margin-top: $s-4; }
 
 // -----------------------------------------------------------------------------
 // 404 — the camera with nothing on its screen: an empty viewfinder, focus
-// brackets on no subject, the code in the caption bar
+// brackets on no subject, the code in the caption bar, and a key to go home
 // -----------------------------------------------------------------------------
 $empty-w: 336px;
 $empty-h: 252px;
 
-.container.flex-spaces {
-  max-width: none;
+.not-found {
   margin: $s-12 0 0;
   text-align: left;
 
-  > div {
+  .not-found-frame {
     width: $empty-w + $s-2;
     max-width: calc(100% - #{$s-4});
     margin: $s-2 auto;
     padding: $s-1 $s-1 $s-4;
     background: var(--ink);
     color: var(--ground);
-    box-shadow: 0 (-$s-2) 0 0 var(--ink), 0 $s-2 0 0 var(--ink), (-$s-2) 0 0 0 var(--ink), $s-2 0 0 0 var(--ink) !important;
+    box-shadow: 0 (-$s-2) 0 0 var(--ink), 0 $s-2 0 0 var(--ink), (-$s-2) 0 0 0 var(--ink), $s-2 0 0 0 var(--ink);
 
     &::before {
       content: "";
@@ -418,9 +492,7 @@ $empty-h: 252px;
 
   h1 {
     @include pixel-type(24px);
-    font-size: 24px !important;
-    letter-spacing: 0 !important;
-    margin: 0 0 $s-2 !important;
+    margin: 0 0 $s-2;
     padding: 0 $s-3;
     color: var(--ground);
   }
@@ -432,5 +504,10 @@ $empty-h: 252px;
     color: var(--ground);
 
     strong { font-weight: 400; }
+  }
+
+  .not-found-actions {
+    margin-top: $s-8;
+    text-align: center;
   }
 }

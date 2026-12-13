@@ -130,6 +130,8 @@ export function stripHtml(html: string): string {
     .replace(/<script[\s\S]*?<\/script>/gi, '')
     .replace(/<style[\s\S]*?<\/style>/gi, '')
     .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<div\b[^>]*\bclass="[^"]*\bfootnotes\b[^"]*"[^>]*>[\s\S]*?<\/div>/gi, '')
+    .replace(/<sup\b[^>]*\bid="fnref:[^"]*"[^>]*>[\s\S]*?<\/sup>/gi, '')
     .replace(/<[^>]+>/g, '');
 }
 
@@ -148,7 +150,7 @@ function stripMarkdownFallback(body: string): string {
 
 export function getCardPreview(renderedHtml: string, rawBody = ''): string {
   const plain = renderedHtml
-    ? decodeHtmlEntities(stripHtml(renderedHtml)).trim()
+    ? decodeHtmlEntities(stripHtml(renderedHtml)).replace(/[\s\u00a0]+/g, ' ').trim()
     : stripMarkdownFallback(rawBody);
   if (plain.length <= 100) {
     return plain;

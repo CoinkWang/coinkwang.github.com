@@ -138,38 +138,39 @@ $tag-h: $px-tag-end-h * $px;
 }
 
 // -----------------------------------------------------------------------------
-// To-top — a square key with an arrow
+// To-top — a square key with an arrow, shown once the reader scrolls past a screen
 // -----------------------------------------------------------------------------
 .to-top-btn {
+  display: none;
   position: fixed;
   right: $s-6;
   bottom: $s-6;
   z-index: 80;
+  align-items: center;
+  justify-content: center;
   width: 48px;
   height: 48px;
-  min-height: 0;
   padding: 0;
   border: 0;
-  font-size: 0 !important;
-  line-height: 0;
+  text-decoration: none;
+  cursor: pointer;
   color: var(--ground);
   background: var(--ink);
   @include pixel-frame(var(--ink));
 
+  &.is-visible { display: inline-flex; }
+
   &::before {
     content: "";
     @include sprite($px-up, $px-up-w, $px-up-h, 2);
-    // pinned to the centre: the button's "^" text is still in the flow
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    margin: (-$px-up-h * 1px) 0 0 (-$px-up-w * 1px);
   }
 
   &:hover {
     background: var(--ground);
     color: var(--ink);
   }
+
+  &:active { transform: translateY($px); }
 }
 
 // -----------------------------------------------------------------------------

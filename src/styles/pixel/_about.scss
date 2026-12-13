@@ -28,6 +28,7 @@ $col-gap: $s-4;
   padding: 0 $s-4;
 
   @media (min-width: $bp-tablet) { padding: 0 $s-6; }
+  @media (min-width: 1360px) { max-width: 1248px; }
 }
 
 .album-title {
@@ -135,8 +136,12 @@ $col-gap: $s-4;
   }
 }
 
-@media (min-width: $bp-desktop) and (min-resolution: 2dppx) { @include shot-side; }
-@media (min-width: $bp-desktop) and (-webkit-min-device-pixel-ratio: 2) { @include shot-side; }
+@media (min-width: $bp-desktop) and (min-resolution: 2dppx) {
+  @container (min-width: 276px) { @include shot-side; }
+}
+@media (min-width: $bp-desktop) and (-webkit-min-device-pixel-ratio: 2) {
+  @container (min-width: 276px) { @include shot-side; }
+}
 
 // -----------------------------------------------------------------------------
 // The strip, fed out of the slot: it starts at the slot and covers the lip

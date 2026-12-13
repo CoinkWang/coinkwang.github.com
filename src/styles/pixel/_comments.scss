@@ -649,6 +649,15 @@
       color: var(--paper);
       background: var(--print);
       border-radius: 0;
+      scrollbar-color: var(--print-soft) var(--print);
+
+      &::-webkit-scrollbar { width: 12px; height: 12px; }
+      &::-webkit-scrollbar-track { background: var(--print); }
+      &::-webkit-scrollbar-thumb {
+        background: var(--print-soft);
+        border: 4px solid var(--print);
+      }
+      &::-webkit-scrollbar-thumb:hover { background: var(--paper); }
 
       code {
         padding: 0;
@@ -670,7 +679,10 @@
       color: var(--paper);
       font-weight: 700;
     }
-    .token.string, .token.char, .token.regex, .token.number, .token.boolean,
+    .token.number, .token.boolean {
+      color: var(--paper);
+    }
+    .token.string, .token.char, .token.regex,
     .token.operator, .token.punctuation, .token.attr-value {
       color: var(--print-faint);
     }

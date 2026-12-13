@@ -14,6 +14,7 @@ const { post } = Astro.props;
 const alertClass = post.alert?.type ? `alert alert-${post.alert.type}` : 'alert';
 const walineServer = siteConfig.waline.serverUrl.trim();
 const primaryAuthor = post.authors[0] || siteConfig.author.name;
+const isPoem = post.tags.includes('poem');
 ---
 <BaseLayout
   title={buildHeadTitle({ pageTitle: post.title })}
@@ -26,7 +27,7 @@ const primaryAuthor = post.authors[0] || siteConfig.author.name;
   authorName={primaryAuthor}
   currentPath={post.urlPath}
 >
-  <article class="article">
+  <article class:list={['article', isPoem && 'article--poem']}>
     <header>
       <h3>{post.title}</h3>
       {post.tags.map((tag) => (

@@ -12,6 +12,15 @@
     }
   }
 
+  function scrollToTarget(el) {
+    if (!el || typeof el.scrollIntoView !== 'function') return;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({
+      behavior: reduced ? 'auto' : 'smooth',
+      block: 'center',
+    });
+  }
+
   function init() {
     teardown();
 
@@ -41,7 +50,29 @@
     var sidenotesEl = document.createElement('aside');
     sidenotesEl.className = 'sidenotes';
     var sidenoteByRef = new Map();
-    var linkHandlers = [];
+    var eventBindings = [];
+    var activeSup = null;
+    var pinnedSup = null;
+
+    function bind(el, type, handler) {
+      el.addEventListener(type, handler);
+      eventBindings.push([el, type, handler]);
+    }
+
+    function setActive(targetSup) {
+      if (activeSup === targetSup) return;
+      if (activeSup) {
+        activeSup.classList.remove('is-active');
+        var prevSn = sidenoteByRef.get(activeSup);
+        if (prevSn) prevSn.classList.remove('is-active');
+      }
+      activeSup = targetSup || null;
+      if (activeSup) {
+        activeSup.classList.add('is-active');
+        var nextSn = sidenoteByRef.get(activeSup);
+        if (nextSn) nextSn.classList.add('is-active');
+      }
+    }
 
     refs.forEach(function (sup, idx) {
       var num = idx + 1;
@@ -56,21 +87,60 @@
       var sn = document.createElement('div');
       sn.className = 'sidenote';
       sn.dataset.ref = sup.id;
+      sn.tabIndex = 0;
       sn.innerHTML = '<span class="sidenote-num">' + num + '.</span> ' + content;
       sidenotesEl.appendChild(sn);
       sidenoteByRef.set(sup, sn);
 
+      var onEnterOrFocus = function () {
+        if (!window.matchMedia(WIDE_QUERY).matches) return;
+        setActive(sup);
+      };
+
+      var onLeaveOrBlur = function () {
+        if (!window.matchMedia(WIDE_QUERY).matches) return;
+        setActive(pinnedSup);
+      };
+
+      bind(sn, 'mouseenter', onEnterOrFocus);
+      bind(sn, 'mouseleave', onLeaveOrBlur);
+      bind(sn, 'focus', onEnterOrFocus);
+      bind(sn, 'blur', onLeaveOrBlur);
+
+      bind(sn, 'click', function (e) {
+        if (!window.matchMedia(WIDE_QUERY).matches) return;
+        if (e.target && e.target.closest && e.target.closest('a')) return;
+        pinnedSup = sup;
+        setActive(sup);
+        scrollToTarget(sup);
+      });
+
+      bind(sn, 'keydown', function (e) {
+        if (!window.matchMedia(WIDE_QUERY).matches) return;
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        if (e.target && e.target.closest && e.target.closest('a')) return;
+        e.preventDefault();
+        pinnedSup = sup;
+        setActive(sup);
+        scrollToTarget(sup);
+      });
+
       if (link) {
-        var onClick = function (e) {
+        bind(link, 'mouseenter', onEnterOrFocus);
+        bind(link, 'mouseleave', onLeaveOrBlur);
+        bind(link, 'focus', onEnterOrFocus);
+        bind(link, 'blur', onLeaveOrBlur);
+
+        bind(link, 'click', function (e) {
+          e.preventDefault();
           if (window.matchMedia(WIDE_QUERY).matches) {
-            e.preventDefault();
+            pinnedSup = sup;
+            setActive(sup);
+            scrollToTarget(sn);
             return;
           }
-          e.preventDefault();
           openPopup(num, content);
-        };
-        link.addEventListener('click', onClick);
-        linkHandlers.push([link, onClick]);
+        });
       }
     });
 
@@ -95,18 +165,40 @@
       if (e.target === popup.root) closePopup();
     }
 
+    function onDocumentClick(e) {
+      if (!pinnedSup) return;
+      var target = e.target;
+      if (target && target.closest && (target.closest('sup[id^="fnref:"]') || target.closest('.sidenote'))) {
+        return;
+      }
+      pinnedSup = null;
+      setActive(null);
+    }
+
     function onKeydown(e) {
-      if (e.key === 'Escape' && popup.root.classList.contains('is-open')) closePopup();
+      if (e.key === 'Escape') {
+        if (popup.root.classList.contains('is-open')) {
+          closePopup();
+        } else if (pinnedSup) {
+          pinnedSup = null;
+          setActive(null);
+        }
+      }
     }
 
     popup.root.addEventListener('click', onPopupClick);
+    document.addEventListener('click', onDocumentClick);
     document.addEventListener('keydown', onKeydown);
 
     var destroyed = false;
 
     function layoutSidenotes() {
       if (destroyed) return;
-      if (!window.matchMedia(WIDE_QUERY).matches) return;
+      if (!window.matchMedia(WIDE_QUERY).matches) {
+        article.style.minHeight = '';
+        return;
+      }
+      article.style.minHeight = '';
       var articleTop = article.getBoundingClientRect().top + window.scrollY;
       var lastBottom = 0;
       refs.forEach(function (sup) {
@@ -117,6 +209,9 @@
         sn.style.top = top + 'px';
         lastBottom = top + sn.offsetHeight;
       });
+      if (lastBottom > article.offsetHeight) {
+        article.style.minHeight = lastBottom + 'px';
+      }
     }
 
     var resizeTimer;
@@ -142,11 +237,15 @@
       clearTimeout(initialTimer);
       window.removeEventListener('resize', scheduleLayout);
       window.removeEventListener('load', layoutSidenotes);
+      document.removeEventListener('click', onDocumentClick);
       document.removeEventListener('keydown', onKeydown);
       popup.root.removeEventListener('click', onPopupClick);
-      linkHandlers.forEach(function (pair) {
-        pair[0].removeEventListener('click', pair[1]);
+      eventBindings.forEach(function (entry) {
+        entry[0].removeEventListener(entry[1], entry[2]);
       });
+      setActive(null);
+      pinnedSup = null;
+      article.style.minHeight = '';
       closePopup();
       popup.root.remove();
       sidenotesEl.remove();

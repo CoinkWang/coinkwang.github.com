@@ -55,11 +55,19 @@ $sidenote-w: 248px;
       line-height: 1.75;
       color: var(--shade);
       pointer-events: auto;
+      cursor: pointer;
 
       p:first-of-type { display: inline; margin: 0; }
       p + p { display: block; margin: 0.5em 0 0 0; }
 
-      &.is-active { color: var(--ink); }
+      &.is-active {
+        color: var(--ink);
+
+        .sidenote-num {
+          background: var(--ink);
+          color: var(--ground);
+        }
+      }
     }
 
     // the same reversed number chip as in the print
@@ -72,10 +80,16 @@ $sidenote-w: 248px;
       line-height: 16px;
       text-align: center;
       color: var(--ground);
-      background: var(--ink);
+      background: var(--shade);
     }
 
-    sup[id^="fnref:"] a { cursor: default; }
+    sup[id^="fnref:"] a { cursor: pointer; }
+
+    sup[id^="fnref:"].is-active a {
+      background: var(--paper);
+      color: var(--print) !important;
+      @include pixel-frame(var(--print));
+    }
   }
 }
 

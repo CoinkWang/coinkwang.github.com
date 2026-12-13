@@ -1,0 +1,37 @@
+---
+import { ALLOWED_TAGS, type PostTag } from '../../site.config';
+import { getAllPosts } from '../lib/posts';
+import { tagUrlPath } from '../lib/urls';
+
+export interface Props {
+  activeTag?: PostTag | null;
+}
+
+const { activeTag = null } = Astro.props;
+const allPosts = await getAllPosts();
+const counts = new Map<PostTag, number>();
+
+for (const post of allPosts) {
+  for (const tag of post.tags) {
+    counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+}
+---
+<nav class="tag-bar" aria-label="文章分类">
+  <a
+    href="/"
+    class="tag-bar-item"
+    aria-current={!activeTag ? 'page' : undefined}
+  >
+    all <span class="tag-bar-count">{allPosts.length}</span>
+  </a>
+  {ALLOWED_TAGS.map((tag) => (
+    <a
+      href={tagUrlPath(tag)}
+      class="tag-bar-item"
+      aria-current={activeTag === tag ? 'page' : undefined}
+    >
+      {tag} <span class="tag-bar-count">{counts.get(tag) ?? 0}</span>
+    </a>
+  ))}
+</nav>

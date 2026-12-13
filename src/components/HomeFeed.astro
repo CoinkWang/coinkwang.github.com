@@ -2,6 +2,7 @@
 import type { NormalizedPost } from '../lib/posts';
 import { pageUrlPath } from '../lib/urls';
 import PostCard from './PostCard.astro';
+import TagBar from './TagBar.astro';
 
 export interface Props {
   posts: NormalizedPost[];
@@ -25,6 +26,7 @@ for (const post of posts) {
 const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 ---
 <div class="home">
+  <TagBar />
   {groups.map((group) => (
     <>
       <h2 class="year-heading">{group.year}</h2>

@@ -19,8 +19,8 @@
 
   .c, .cm, .c1, .cs, .cp { color: var(--print-faint); font-style: italic; }
   .k, .kc, .kd, .kp, .kr, .kt, .nf, .nc { color: var(--paper); font-weight: 700; }
-  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss,
-  .m, .mf, .mh, .mi, .mo, .il { color: var(--print-faint); }
+  .m, .mf, .mh, .mi, .mo, .il, .nv { color: var(--paper); }
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss { color: var(--print-faint); }
   .o, .ow, .p { color: var(--print-faint); }
   .err, .gd { text-decoration: underline wavy; }
   .w { color: transparent; }

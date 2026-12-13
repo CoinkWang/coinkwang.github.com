@@ -1,5 +1,48 @@
-<div>
-  <a class="clean-link" href="#top">
-    <button class="to-top-btn">^</button>
-  </a>
-</div>
+<a class="to-top-btn" href="#top" aria-label="回到顶部"></a>
+
+<script>
+  let cleanupToper: (() => void) | null = null;
+
+  function teardownToper() {
+    if (cleanupToper) {
+      cleanupToper();
+      cleanupToper = null;
+    }
+  }
+
+  function initToper() {
+    teardownToper();
+
+    const btn = document.querySelector<HTMLAnchorElement>('.to-top-btn');
+    if (!btn) return;
+
+    const syncVisibility = () => {
+      const visible = window.scrollY > window.innerHeight;
+      btn.classList.toggle('is-visible', visible);
+    };
+
+    const onClick = (e: MouseEvent) => {
+      e.preventDefault();
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    };
+
+    syncVisibility();
+    window.addEventListener('scroll', syncVisibility, { passive: true });
+    window.addEventListener('resize', syncVisibility, { passive: true });
+    btn.addEventListener('click', onClick);
+
+    cleanupToper = () => {
+      window.removeEventListener('scroll', syncVisibility);
+      window.removeEventListener('resize', syncVisibility);
+      btn.removeEventListener('click', onClick);
+    };
+  }
+
+  document.addEventListener('astro:before-swap', teardownToper);
+  document.addEventListener('astro:page-load', initToper);
+
+  if (document.readyState !== 'loading') {
+    initToper();
+  }
+</script>
